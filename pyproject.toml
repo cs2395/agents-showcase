@@ -1,0 +1,9 @@
+[project]
+name = "support-agent-rag"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["openai-agents>=0.26", "pydantic>=2.10", "rank-bm25>=0.2.2", "mcp>=2.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

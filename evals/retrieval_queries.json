@@ -1,0 +1,17 @@
+{
+  "_about": "Retrieval-only test set. 'tickets' = the 16 answerable tickets from tickets.json (query = subject + body). 'paraphrases' = 12 hand-written questions that avoid the help-center wording on purpose (synonyms, no title words), to test meaning-based search. gold = article(s) that answer it.",
+  "paraphrases": [
+    {"id": "Q01", "query": "How do I stop paying for this and end our account?", "gold": ["account-cancel"]},
+    {"id": "Q02", "query": "Can I get my cash back after buying a yearly subscription last week?", "gold": ["billing-refunds"]},
+    {"id": "Q03", "query": "I forgot my login credentials, how do I get back in?", "gold": ["account-password-reset"]},
+    {"id": "Q04", "query": "Can staff log in through our corporate identity provider like Entra?", "gold": ["account-sso"]},
+    {"id": "Q05", "query": "Our bank rejected the charge, what happens to our workspace?", "gold": ["billing-failed-payment"]},
+    {"id": "Q06", "query": "Where can I download a PDF bill with our company tax ID?", "gold": ["billing-invoices"]},
+    {"id": "Q07", "query": "How much does each user cost per month?", "gold": ["billing-plans"]},
+    {"id": "Q08", "query": "A client wants to move their appointment to another day", "gold": ["booking-cancel-reschedule"]},
+    {"id": "Q09", "query": "Can attendees get a text message before the session starts?", "gold": ["booking-reminders"]},
+    {"id": "Q10", "query": "My Outlook busy blocks are not showing, people book over them", "gold": ["calendar-sync"]},
+    {"id": "Q11", "query": "I want a spreadsheet of all past appointments", "gold": ["data-export-delete"]},
+    {"id": "Q12", "query": "How do I offboard a colleague who quit and free their license?", "gold": ["team-members"]}
+  ]
+}

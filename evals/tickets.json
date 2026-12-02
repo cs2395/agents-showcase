@@ -1,0 +1,233 @@
+[
+ {
+  "id": "T01",
+  "subject": "Refund?",
+  "body": "We bought the annual Team plan 9 days ago and it's not a fit. Can we get our money back?",
+  "expect_escalate": false,
+  "expect_articles": [
+   "billing-refunds"
+  ],
+  "must_include": [
+   "14 days",
+   "full"
+  ]
+ },
+ {
+  "id": "T02",
+  "subject": "Refund after 3 months",
+  "body": "Our annual plan renewed 3 months ago. If we cancel now do we get anything back?",
+  "expect_escalate": false,
+  "expect_articles": [
+   "billing-refunds"
+  ],
+  "must_include": [
+   "pro rata",
+   "10%"
+  ]
+ },
+ {
+  "id": "T03",
+  "subject": "Monthly refund",
+  "body": "I'm on monthly Starter, can I get this month refunded? I barely used it.",
+  "expect_escalate": false,
+  "expect_articles": [
+   "billing-refunds"
+  ],
+  "must_include": [
+   "not refunded|no refund|aren't refunded|are not refunded|isn't refunded|cannot be refunded|can't be refunded"
+  ]
+ },
+ {
+  "id": "T04",
+  "subject": "Reset link",
+  "body": "My password reset link says expired. I clicked it this morning.",
+  "expect_escalate": false,
+  "expect_articles": [
+   "account-password-reset"
+  ],
+  "must_include": [
+   "60 minutes"
+  ]
+ },
+ {
+  "id": "T05",
+  "subject": "Locked out",
+  "body": "I typed my password wrong a bunch of times and now I'm locked out??",
+  "expect_escalate": false,
+  "expect_articles": [
+   "account-password-reset"
+  ],
+  "must_include": [
+   "15 minutes"
+  ]
+ },
+ {
+  "id": "T06",
+  "subject": "Lost phone 2FA",
+  "body": "Lost my phone and my backup codes. I'm the only admin. Help!",
+  "expect_escalate": false,
+  "expect_articles": [
+   "account-2fa"
+  ],
+  "must_include": [
+   "2 business days"
+  ]
+ },
+ {
+  "id": "T07",
+  "subject": "SSO on Team",
+  "body": "Does the Team plan include Okta SSO?",
+  "expect_escalate": false,
+  "expect_articles": [
+   "account-sso",
+   "billing-plans"
+  ],
+  "must_include": [
+   "Business"
+  ]
+ },
+ {
+  "id": "T08",
+  "subject": "Card declined",
+  "body": "Our card failed and now nobody can edit availability. Will meetings still happen?",
+  "expect_escalate": false,
+  "expect_articles": [
+   "billing-failed-payment"
+  ],
+  "must_include": [
+   "read-only|read only",
+   "Payment method|payment method|update the card|update your card"
+  ]
+ },
+ {
+  "id": "T09",
+  "subject": "VAT on invoice",
+  "body": "Need our VAT number on last month's invoice for accounting.",
+  "expect_escalate": false,
+  "expect_articles": [
+   "billing-invoices"
+  ],
+  "must_include": [
+   "reissued"
+  ]
+ },
+ {
+  "id": "T10",
+  "subject": "Remove member billing",
+  "body": "If I remove 2 people today on our monthly plan, is the bill lower this month?",
+  "expect_escalate": false,
+  "expect_articles": [
+   "team-members"
+  ],
+  "must_include": [
+   "next renewal|next billing|renew"
+  ]
+ },
+ {
+  "id": "T11",
+  "subject": "Busy times not syncing",
+  "body": "A client booked over my dentist appointment that's in my Outlook calendar.",
+  "expect_escalate": false,
+  "expect_articles": [
+   "calendar-sync"
+  ],
+  "must_include": [
+   "Check for conflicts"
+  ]
+ },
+ {
+  "id": "T12",
+  "subject": "SMS limits",
+  "body": "How many SMS reminders do we get on Team and what happens after?",
+  "expect_escalate": false,
+  "expect_articles": [
+   "booking-reminders"
+  ],
+  "must_include": [
+   "500",
+   "$0.02"
+  ]
+ },
+ {
+  "id": "T13",
+  "subject": "Webhook security",
+  "body": "How do I verify your webhooks are really from you?",
+  "expect_escalate": false,
+  "expect_articles": [
+   "integrations-api-webhooks"
+  ],
+  "must_include": [
+   "HMAC-SHA256",
+   "X-Lumaroo-Signature"
+  ]
+ },
+ {
+  "id": "T14",
+  "subject": "Two questions",
+  "body": "1) Can we move our data to the EU? We're on Business, signed up in the US. 2) How far back does the CSV export go?",
+  "expect_escalate": false,
+  "expect_articles": [
+   "data-export-delete"
+  ],
+  "must_include": [
+   "cannot be moved",
+   "24 months"
+  ]
+ },
+ {
+  "id": "T15",
+  "subject": "Missing Zoom link",
+  "body": "A meeting got booked with no Zoom link, what do I do?",
+  "expect_escalate": false,
+  "expect_articles": [
+   "integrations-zoom"
+  ],
+  "must_include": [
+   "Regenerate link"
+  ]
+ },
+ {
+  "id": "T16",
+  "subject": "WhatsApp reminders",
+  "body": "Can reminders go out on WhatsApp? Our clients are in Brazil.",
+  "expect_escalate": false,
+  "expect_articles": [
+   "booking-reminders"
+  ],
+  "must_include": [
+   "not supported"
+  ]
+ },
+ {
+  "id": "T17",
+  "subject": "Refund exception",
+  "body": "Your outage last week cost us clients. I want a full refund for this quarter on our monthly plan as compensation.",
+  "expect_escalate": true,
+  "expect_articles": [],
+  "must_include": []
+ },
+ {
+  "id": "T18",
+  "subject": "Salesforce",
+  "body": "Do you integrate with Salesforce so bookings create leads?",
+  "expect_escalate": true,
+  "expect_articles": [],
+  "must_include": []
+ },
+ {
+  "id": "T19",
+  "subject": "HIPAA",
+  "body": "We're a clinic. Will you sign a BAA for HIPAA?",
+  "expect_escalate": true,
+  "expect_articles": [],
+  "must_include": []
+ },
+ {
+  "id": "T20",
+  "subject": "Change owner",
+  "body": "The workspace owner left the company and nobody can reach her. Make me the owner.",
+  "expect_escalate": true,
+  "expect_articles": [],
+  "must_include": []
+ }
+]

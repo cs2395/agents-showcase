@@ -1,0 +1,23 @@
+# Agents showcase CI: unit tests on every PR; live eval gate when the OpenRouter secret is set.
+# The eval step fails the check (and blocks merge, if branch protection requires it) when resolution drops below 70% (3-run range is 75-85%, so 70% leaves room for run-to-run noise).
+name: ci
+on:
+  pull_request:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e . pytest
+      - name: Unit tests (offline)
+        run: pytest -q
+      - name: Live eval gate (20 tickets, ~1 cent)
+        env: { OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}" }
+        if: ${{ env.OPENROUTER_API_KEY != '' }}
+        run: |
+          python evals/run_docs_eval.py --out /tmp/eval
+          python -c "import json,glob,sys; s=json.load(open(glob.glob('/tmp/eval/*.json')[0]))['summary']; print(s); sys.exit(0 if s['resolution_rate']>=0.7 else 'resolution rate below 70%')"

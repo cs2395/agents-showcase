@@ -1,0 +1,7 @@
+[2026-10-05 10:00] Marco (Harbor Properties): Priya, the Austin store lease renewal is due Dec 1. Please sign the renewal by Nov 15.
+[2026-10-05 11:30] Priya (Oakline CEO): Thanks Marco, will review with our lawyer and sign.
+[2026-10-10 09:00] Priya (Oakline CEO): Marco, can you fix the broken back door lock at the Austin store?
+[2026-10-11 14:00] Marco (Harbor Properties): Locksmith fixed it this morning.
+[2026-10-20 16:20] Marco (Harbor Properties): Reminder: renewal signature still needed by Nov 15.
+[2026-10-22 08:45] Priya (Oakline CEO): Marco, can you send the 2025 utility reconciliation? Our accountant needs it.
+[2026-10-23 12:00] Marco (Harbor Properties): Will send by end of month.

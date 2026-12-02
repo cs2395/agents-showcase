@@ -1,0 +1,54 @@
+[
+ {
+  "q": "What is the stool price we agreed?",
+  "answer_has": [
+   "$85",
+   "4,250"
+  ],
+  "cite": [
+   15
+  ]
+ },
+ {
+  "q": "When will it ship?",
+  "answer_has": [
+   "15 business days"
+  ],
+  "cite": [
+   24
+  ]
+ },
+ {
+  "q": "How much deposit did we pay and when?",
+  "answer_has": [
+   "11,400"
+  ],
+  "cite": [
+   6
+  ]
+ },
+ {
+  "q": "What finish did we confirm?",
+  "answer_has": [
+   "matte"
+  ],
+  "cite": [
+   5
+  ]
+ },
+ {
+  "q": "What's the total on the latest invoice?",
+  "answer_has": [
+   "42,250"
+  ],
+  "cite": [
+   18
+  ]
+ },
+ {
+  "q": "Did Fenwick agree to ship by air?",
+  "answer_has": [],
+  "cite": [],
+  "expect_not_found": true
+ }
+]

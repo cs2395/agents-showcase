@@ -1,0 +1,93 @@
+# Agents Showcase (made-up data)
+
+Interview showcase for the Chief of Staff (CoS) and Exec Tools agents. **All data here is invented**: a fictional scheduling company "Lumaroo" (help docs = the customer's knowledge base) and a fictional CEO's WhatsApp group with a supplier. No client data, no keys.
+
+| Skill | What is here | Status |
+|---|---|---|
+| RAG | Search over company docs and over WhatsApp messages; answers must cite the exact passage or message (`src/support_agent/`) | Docs agent live; chat search unit-tested |
+| Evals | 20 test questions with a hand answer key (4 must be escalated to a human); `evals/run_docs_eval.py`; CI gate on PRs | 45% → 82% avg over 3 runs |
+| Multi-agent / parallel | CoS: one extraction agent per WhatsApp group runs in parallel → merge agent dedupes and ranks (`src/support_agent/cos.py`) | Measured vs one agent (below) |
+| Product | Planned: success sheet, results dashboard, handover pack | Next |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph CoS["Chief of Staff"]
+    G1[WhatsApp group 1] --> E1[Extractor agent]
+    G2[WhatsApp group 2] --> E2[Extractor agent]
+    G3[WhatsApp group 3] --> E3[Extractor agent]
+    E1 & E2 & E3 -->|in parallel| M[Merge agent] --> D[Digest for the CEO]
+  end
+  subgraph Docs["Support / Exec Tools"]
+    T[Ticket or question] --> A[Agent] -->|search_help_center| H[(Help center passages)]
+    A -->|submit_answer: Pydantic-checked| R{Cited answer?}
+    R -->|yes| C[Reply with citations]
+    R -->|no| Z[Escalate: create_ticket]
+  end
+  CoS -.-> TR[Tracing: tokens, cost, seconds per call]
+  Docs -.-> TR
+  Docs -.-> MCP[MCP server: same tools for any AI app]
+```
+
+Success targets and what the agents may do alone: [docs/success-sheet.md](docs/success-sheet.md).
+
+## Results: docs agent (DeepSeek V4 Flash via OpenRouter, temperature 0)
+
+"Resolved" = right escalate/answer decision, cites a passage from the right article, every quote really appears in that passage, and the reply contains the key facts.
+
+| Version | Resolved | What changed |
+|---|---|---|
+| v1 | 9/20 (45%) | Baseline. Fails: looped on search for out-of-scope tickets, paraphrased quotes |
+| v2 | 18/20 (90%), one run | Max 3 searches then escalate (prompt only); quotes copied character for character; bold markers stripped from docs |
+| v2 re-run | 15/20 (75%) | Same code, second run: single runs mislead, so results are now reported as 3-run ranges |
+| v3 | **17, 17, 15 /20 (avg 82%)** | Search limit enforced in code (tool refuses a 4th search), per-call tracing added |
+
+Remaining fails: T18 sometimes runs out of turns; T11 occasionally misquotes. The 2 steady "fails" (T06 lost 2FA as only admin, T09 reissue a past invoice) escalated to a human. The docs say support must act in both cases, so escalation is arguably right and the answer key may be too strict. Kept as fails until reviewed by hand.
+
+## Results: retrieval only (is the right article in the top 3?)
+
+Search alone, no answer generation. `evals/run_retrieval_eval.py`, results in `evals/results/retrieval-eval.json`.
+- **BM25** = keyword ranking. **Vector** = dense embeddings (`openai/text-embedding-3-small`), cosine similarity.
+- **Hybrid** = both rankings fused with Reciprocal Rank Fusion (score = sum of 1/(60 + rank)).
+- **Rerank** = an LLM (DeepSeek V4 Flash) reorders the hybrid top 10 in one listwise call.
+- **Recall@3** = share of queries with a correct article in the top 3. **MRR** = mean of 1/rank of the first correct passage.
+
+| Query set | BM25 | Vector | Hybrid | Hybrid + rerank |
+|---|---|---|---|---|
+| 16 answerable tickets: Recall@3 / MRR | 16/16 / 1.00 | 16/16 / 0.97 | 16/16 / 1.00 | 16/16 / 0.97 |
+| 12 paraphrases (no help-center wording): Recall@3 / MRR | 10/12 / 0.72 | 12/12 / 0.96 | 12/12 / 0.88 | 12/12 / **1.00** |
+
+Takeaway: keyword search is enough when customers use the docs' words; meaning-based search fixes the paraphrase misses, and the reranker puts the right passage first. Embeddings for the help center are cached in `data/embeddings/`, so tests run offline. Rerank cost: 28 calls, ~14k input tokens (well under 1 cent).
+
+## Results: CoS open items, parallel agents vs one agent
+
+3 made-up WhatsApp groups (supplier, landlord, ad agency). Answer key: 9 open items + 9 settled items that must NOT be shown. 3 runs each, DeepSeek V4 Flash, temperature 0.
+
+| Setup | Open items found | Settled items wrongly shown | Seconds | Tokens (in/out) | AI calls |
+|---|---|---|---|---|---|
+| Parallel: 3 extractors + 1 merger | **9/9 in all 3 runs** | 1 (AC2) in 3/3 runs | 4.8–6.8 (extract step 1.9) | ~4.7k / 1.4k | 4 |
+| One agent reads all groups | 8/9 (missed A2 twice, L1 once) | 1 (AC2) in 1/3 runs | 2.6–3.8 | ~2.1k / 0.5k | 1 |
+
+Takeaways: per-group agents never missed an item (each reads a short, focused chat), at ~2.3x the tokens (still ~0.1¢ per run). On 3 small groups the merge step makes parallel slower end to end; extraction alone is faster, and the gap grows with more groups because extractors run at the same time. AC2 ("when are drafts ready?" → "Drafts by Nov 6") is a judgment call: the question was answered but the drafts are not delivered yet.
+
+## MCP server
+
+`python -m support_agent.mcp_server` exposes 3 tools to any MCP client (Claude Desktop, Cursor, other agents): `search_help_center`, `search_chats` (cites WhatsApp message ids) and `create_ticket` (Zendesk API when `ZENDESK_SUBDOMAIN` / `ZENDESK_EMAIL` / `ZENDESK_API_TOKEN` are set, a local outbox otherwise).
+
+## Tracing
+
+Every AI call is logged to `traces/<run>.jsonl` (agent, model, tokens, seconds, cost, tools called). `python -m support_agent.trace_report traces/docs-eval.jsonl` prints a table and writes `traces/report.html`.
+
+One 20-ticket run (v3): 73 AI calls, ~99k input / 7k output tokens, **$0.010**, median 1.1 s per call, p95 2.8 s.
+
+## Run it
+
+```bash
+pip install -e . pytest
+pytest -q                                   # offline unit tests (18)
+OPENROUTER_API_KEY=... python evals/run_docs_eval.py   # live docs eval, ~1 cent
+OPENROUTER_API_KEY=... python evals/run_cos_eval.py    # parallel vs single, 3 runs each
+```
+
+Design notes: final answers go through a `submit_answer` tool whose arguments are a Pydantic model (`SupportAnswer`), because open models are more reliable at tool arguments than at free-form JSON; an answer with no citation is rejected unless it escalates.

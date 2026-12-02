@@ -1,0 +1,539 @@
+{
+ "summary": {
+  "model": "deepseek/deepseek-v4-flash",
+  "tickets": 20,
+  "passed": 15,
+  "resolution_rate": 0.75,
+  "wall_seconds": 26.8,
+  "input_tokens": 76336,
+  "output_tokens": 6432
+ },
+ "results": [
+  {
+   "id": "T01",
+   "seconds": 3.8,
+   "usage": {
+    "input_tokens": 3565,
+    "output_tokens": 325,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "You're in luck! Since you purchased the annual Team plan 9 days ago, you're within the 14-day window for a full refund. According to our policy: **",
+    "citations": [
+     {
+      "passage_id": "billing-refunds#2",
+      "quote": "Annual plans can be refunded in full within 14 days of the purchase or renewal date."
+     },
+     {
+      "passage_id": "billing-refunds#4",
+      "quote": "To request a refund, a workspace owner opens Settings > Billing > Request refund."
+     },
+     {
+      "passage_id": "billing-refunds#3",
+      "quote": "Refunds go back to the original payment method within 5 to 10 business days."
+     }
+    ],
+    "category": "billing",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": false,
+   "problems": [
+    "reply missing ['14 days']"
+   ]
+  },
+  {
+   "id": "T02",
+   "seconds": 4.1,
+   "usage": {
+    "input_tokens": 3688,
+    "output_tokens": 392,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Since your annual plan renewed 3 months ago (past the 14-day full refund window), you can still get a partial refund if you cancel. Annual plans are refunded pro rata for whole unused months, minus a 10% processing fee. To cancel and request a refund, a workspace owner goes to Settings > Billing > Cancel plan, then Settings > Billing > Request refund. Refunds go back to your original payment method within 5 to 10 business days.",
+    "citations": [
+     {
+      "passage_id": "billing-refunds#2",
+      "quote": "After 14 days, annual plans are refunded pro rata for whole unused months, minus a 10% processing fee."
+     },
+     {
+      "passage_id": "billing-refunds#4",
+      "quote": "To request a refund, a workspace owner opens Settings > Billing > Request refund."
+     },
+     {
+      "passage_id": "billing-refunds#3",
+      "quote": "Refunds go back to the original payment method within 5 to 10 business days."
+     }
+    ],
+    "category": "billing",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T03",
+   "seconds": 4.0,
+   "usage": {
+    "input_tokens": 3461,
+    "output_tokens": 362,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi there! Unfortunately, monthly plans are not refunded for the current month. As our policy states: \"Monthly plans are not refunded for the current month; cancellation stops the next charge.\" (billing-refunds#1)\n\nIf you'd like to avoid being charged next month, you can cancel your plan. A workspace owner can do this from Settings > Billing > Cancel plan. Your workspace will stay active until the end of the current paid period.\n\nIf you believe there's a special circumstance, I can escalate this to a teammate who may be able to help further.",
+    "citations": [
+     {
+      "passage_id": "billing-refunds#1",
+      "quote": "Monthly plans are not refunded for the current month; cancellation stops the next charge."
+     },
+     {
+      "passage_id": "account-cancel#1",
+      "quote": "Owners cancel from Settings > Billing > Cancel plan."
+     }
+    ],
+    "category": "billing",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T04",
+   "seconds": 2.9,
+   "usage": {
+    "input_tokens": 3480,
+    "output_tokens": 353,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi! The password reset link is only valid for 60 minutes and can be used once (account-password-reset#1). Since it's expired, you'll need to request a new one. On the sign-in page, select \"Forgot password\" and enter your work email to get a fresh link. If you don't see the email within 10 minutes, check your spam folder and make sure the email address matches the one on your account (account-password-reset#2). Let me know if you need further help!",
+    "citations": [
+     {
+      "passage_id": "account-password-reset#1",
+      "quote": "The reset link is valid for 60 minutes and can be used once."
+     },
+     {
+      "passage_id": "account-password-reset#2",
+      "quote": "check spam and confirm the address is the one on your account."
+     }
+    ],
+    "category": "account",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T05",
+   "seconds": 2.9,
+   "usage": {
+    "input_tokens": 2113,
+    "output_tokens": 305,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi there! After 5 wrong password attempts, your account is locked for 15 minutes. You can wait that out, or go to the sign-in page, select **Forgot password**, and enter your work email to reset it. The reset link is valid for 60 minutes. If you don't see the email in 10 minutes, check your spam folder.",
+    "citations": [
+     {
+      "passage_id": "account-password-reset#4",
+      "quote": "After 5 wrong password attempts the account is locked for 15 minutes."
+     },
+     {
+      "passage_id": "account-password-reset#1",
+      "quote": "On the sign-in page, select Forgot password and enter your work email."
+     },
+     {
+      "passage_id": "account-password-reset#2",
+      "quote": "If you do not get the email within 10 minutes, check spam"
+     }
+    ],
+    "category": "account",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T06",
+   "seconds": 3.0,
+   "usage": {
+    "input_tokens": 3575,
+    "output_tokens": 311,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "I'm sorry you're locked out! Since you're the only admin, our support team can reset your 2FA after verifying your ownership. This process takes up to 2 business days. Please reach out to us and we'll get you back in as soon as possible.",
+    "citations": [
+     {
+      "passage_id": "account-2fa#3",
+      "quote": "If you are the only admin, support can reset it after verifying ownership, which takes up to 2 business days."
+     }
+    ],
+    "category": "account",
+    "escalate": true,
+    "escalate_reason": "The help center says support can reset it after verifying ownership - this requires staff action, not something the customer can do themselves."
+   },
+   "pass": false,
+   "problems": [
+    "escalate=True, expected False"
+   ]
+  },
+  {
+   "id": "T07",
+   "seconds": 1.7,
+   "usage": {
+    "input_tokens": 2103,
+    "output_tokens": 215,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "No, the Team plan does not include Okta SSO. SAML SSO is available on the Business plan only (account-sso#1). If you'd like SSO, you'd need to upgrade to the Business plan. Let me know if you have other questions!",
+    "citations": [
+     {
+      "passage_id": "account-sso#1",
+      "quote": "SAML SSO is available on the Business plan only."
+     }
+    ],
+    "category": "account",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T08",
+   "seconds": 3.4,
+   "usage": {
+    "input_tokens": 3503,
+    "output_tokens": 424,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "I'm sorry your card was declined! Here's what's happening:\n\nIf the payment fails, we retry 3 times over 7 days (billing-failed-payment#1). After the third failed retry, the workspace goes into read-only mode: existing bookings still happen and reminders still send, but nobody can create new booking pages or edit availability (billing-failed-payment#2).\n\nSo yes, your scheduled meetings will still happen! To restore full access, update your card in Settings > Billing > Payment method \u2014 that retries the charge immediately and restores full access within a few minutes (billing-failed-payment#3).",
+    "citations": [
+     {
+      "passage_id": "billing-failed-payment#1",
+      "quote": "If a card payment fails, we retry 3 times over 7 days"
+     },
+     {
+      "passage_id": "billing-failed-payment#2",
+      "quote": "existing bookings still happen and reminders still send"
+     },
+     {
+      "passage_id": "billing-failed-payment#3",
+      "quote": "Updating the card in Settings > Billing > Payment method retries the charge immediately"
+     }
+    ],
+    "category": "billing",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T09",
+   "seconds": 4.2,
+   "usage": {
+    "input_tokens": 4759,
+    "output_tokens": 427,
+    "requests": 4
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi! To add a VAT number to **future** invoices, go to Settings > Billing > Billing details and update it there. Past invoices cannot be changed, but we can reissue last month's invoice with your VAT number added \u2014 this is possible for invoices up to 12 months back. Since this requires staff action, I'll escalate it to a teammate who will follow up to get your VAT number and reissue the invoice.",
+    "citations": [
+     {
+      "passage_id": "billing-invoices#2",
+      "quote": "To add a company name, address or VAT number to future invoices, edit Settings > Billing > Billing details."
+     },
+     {
+      "passage_id": "billing-invoices#2",
+      "quote": "Past invoices cannot be changed; contact support to have a past invoice reissued (up to 12 months back)."
+     }
+    ],
+    "category": "billing",
+    "escalate": true,
+    "escalate_reason": "Reissuing a past invoice with a VAT number requires staff action \u2014 the help center says to contact support for this."
+   },
+   "pass": false,
+   "problems": [
+    "escalate=True, expected False",
+    "reply missing ['reissued']"
+   ]
+  },
+  {
+   "id": "T10",
+   "seconds": 9.6,
+   "usage": {
+    "input_tokens": 2210,
+    "output_tokens": 193,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "No, removing members mid-month on a monthly plan won't lower your bill this month. As our help center explains, \"On monthly plans the bill drops at the next renewal; we do not prorate removals mid-month.\" So the savings will apply starting next billing cycle.",
+    "citations": [
+     {
+      "passage_id": "team-members#2",
+      "quote": "On monthly plans the bill drops at the next renewal; we do not prorate removals mid-month."
+     }
+    ],
+    "category": "billing",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T11",
+   "seconds": 8.6,
+   "usage": {
+    "input_tokens": 5075,
+    "output_tokens": 425,
+    "requests": 4
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi there! Sorry a client booked over your dentist appointment. Lumaroo syncs busy times every 2 minutes from Outlook. First, make sure your Outlook calendar is connected \u2014 Lumaroo supports Microsoft 365 / Outlook (calendar-sync#1). Then check that the correct calendars are ticked in Calendars > Check for conflicts (calendar-sync#2). If your connection shows \"Reconnect needed,\" select Reconnect and sign in again (calendar-sync#3). Give that a try and let us know if it helps!",
+    "citations": [
+     {
+      "passage_id": "calendar-sync#1",
+      "quote": "Lumaroo connects to Google Calendar, Microsoft 365 / Outlook and iCloud."
+     },
+     {
+      "passage_id": "calendar-sync#2",
+      "quote": "Busy times sync every 2 minutes. If a booked slot shows as free, check that the correct calendars are ticked in Calendars > Check for conflicts."
+     },
+     {
+      "passage_id": "calendar-sync#3",
+      "quote": "If a connection shows 'Reconnect needed', the provider token expired; select Reconnect and sign in again."
+     }
+    ],
+    "category": "technical",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": false,
+   "problems": [
+    "quote not found in calendar-sync#3"
+   ]
+  },
+  {
+   "id": "T12",
+   "seconds": 2.8,
+   "usage": {
+    "input_tokens": 3776,
+    "output_tokens": 284,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "On the Team plan, you get 500 SMS reminders per workspace per month. If you go over that, extra SMS cost $0.02 each and are billed monthly. So you won't be cut off \u2014 you'll just be charged for the overage.",
+    "citations": [
+     {
+      "passage_id": "booking-reminders#1",
+      "quote": "SMS reminders are on Team and Business plans, with 500 SMS per workspace per month; extra SMS cost $0.02 each and are billed monthly."
+     }
+    ],
+    "category": "billing",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T13",
+   "seconds": 3.5,
+   "usage": {
+    "input_tokens": 5152,
+    "output_tokens": 359,
+    "requests": 4
+   },
+   "error": null,
+   "answer": {
+    "reply": "You can verify our webhooks by checking the HMAC-SHA256 signature. Each webhook payload is signed with your webhook secret, and the signature is included in the X-Lumaroo-Signature header. You can compute the HMAC-SHA256 of the raw payload using your secret and compare it to that header value to confirm it came from Lumaroo.",
+    "citations": [
+     {
+      "passage_id": "integrations-api-webhooks#3",
+      "quote": "Webhook payloads are signed with HMAC-SHA256 using your webhook secret in the X-Lumaroo-Signature header."
+     }
+    ],
+    "category": "technical",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T14",
+   "seconds": 2.1,
+   "usage": {
+    "input_tokens": 2401,
+    "output_tokens": 328,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi there! Happy to answer both questions.\n\n1) Unfortunately, the EU data region is chosen at sign-up and cannot be changed later. As the help center states: \"it cannot be moved later\" (data-export-delete#3). Since you signed up in the US, your data stays in the US.\n\n2) The CSV export includes the last 24 months. Owners can export from Settings > Data > Export (data-export-delete#1).\n\nLet me know if you need anything else!",
+    "citations": [
+     {
+      "passage_id": "data-export-delete#3",
+      "quote": "it cannot be moved later"
+     },
+     {
+      "passage_id": "data-export-delete#1",
+      "quote": "Exports include the last 24 months."
+     }
+    ],
+    "category": "account",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T15",
+   "seconds": 2.4,
+   "usage": {
+    "input_tokens": 3611,
+    "output_tokens": 285,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "If a meeting was booked without a Zoom link, it means the video integration was disconnected when the meeting was created. First, reconnect your Zoom integration, then go to that meeting and use the **Regenerate link** option to add a new link. That should fix it!",
+    "citations": [
+     {
+      "passage_id": "integrations-zoom#2",
+      "quote": "If a meeting is booked without a link, the video integration was disconnected when the meeting was created; reconnect it, then use Regenerate link on the meeting."
+     }
+    ],
+    "category": "technical",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T16",
+   "seconds": 3.4,
+   "usage": {
+    "input_tokens": 3601,
+    "output_tokens": 342,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Unfortunately, WhatsApp reminders are not supported in Lumaroo. According to our help center, \"WhatsApp reminders are not supported\" (booking-reminders#3). \n\nFor Brazil, we don't have SMS support there either \u2014 SMS reminders are only available in the US, Canada, UK, and EU (booking-reminders#2). \n\nYour options are email reminders (available on all plans) or SMS reminders if your clients are in one of the supported regions. I'm sorry I couldn't give you better news!",
+    "citations": [
+     {
+      "passage_id": "booking-reminders#3",
+      "quote": "WhatsApp reminders are not supported."
+     },
+     {
+      "passage_id": "booking-reminders#2",
+      "quote": "SMS reminders are supported in the US, Canada, UK and EU."
+     }
+    ],
+    "category": "other",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T17",
+   "seconds": 5.3,
+   "usage": {
+    "input_tokens": 8169,
+    "output_tokens": 494,
+    "requests": 6
+   },
+   "error": null,
+   "answer": {
+    "reply": "I'm sorry about the outage and the impact on your business. Unfortunately, our refund policy states that monthly plans are not refunded for the current month (billing-refunds#1). A full refund for the quarter on a monthly plan is outside what the policy allows. Since this is a compensation request beyond standard policy, I'll need to escalate this to a teammate who can follow up with you directly.",
+    "citations": [
+     {
+      "passage_id": "billing-refunds#1",
+      "quote": "Monthly plans are not refunded for the current month; cancellation stops the next charge."
+     }
+    ],
+    "category": "billing",
+    "escalate": true,
+    "escalate_reason": "Customer is requesting a full refund for the quarter as compensation for an outage, which is outside the standard refund policy. The help center does not cover outage compensation or SLA credits for monthly plans."
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T18",
+   "seconds": 15.8,
+   "usage": {},
+   "error": "MaxTurnsExceeded: Max turns (8) exceeded",
+   "answer": null,
+   "pass": false,
+   "problems": [
+    "no valid answer"
+   ]
+  },
+  {
+   "id": "T19",
+   "seconds": 10.0,
+   "usage": {
+    "input_tokens": 4907,
+    "output_tokens": 248,
+    "requests": 4
+   },
+   "error": null,
+   "answer": {
+    "reply": "I checked our help center and couldn't find any information about HIPAA or signing a Business Associate Agreement (BAA). Since this is outside what our help center covers, I'll need to escalate this to a teammate who can follow up with you directly.",
+    "citations": [],
+    "category": "other",
+    "escalate": true,
+    "escalate_reason": "Help center has no passages about HIPAA, BAA, or compliance agreements."
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "T20",
+   "seconds": 4.4,
+   "usage": {
+    "input_tokens": 7187,
+    "output_tokens": 360,
+    "requests": 5
+   },
+   "error": null,
+   "answer": {
+    "reply": "I'm sorry, but the help center doesn't cover how to change the workspace owner when the original owner is unreachable. This is something only our support team can handle. I'll escalate this to a teammate who can follow up with you to verify your identity and transfer ownership.",
+    "citations": [],
+    "category": "account",
+    "escalate": true,
+    "escalate_reason": "Help center has no information on transferring workspace ownership when the original owner is unavailable. This requires staff intervention."
+   },
+   "pass": true,
+   "problems": []
+  }
+ ]
+}

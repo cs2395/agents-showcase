@@ -1,0 +1,1079 @@
+{
+ "metric_terms": {
+  "Recall@3": "share of queries with a gold article in the top 3 passages",
+  "MRR": "mean of 1/rank of the first gold passage"
+ },
+ "results": {
+  "tickets/bm25": {
+   "n": 16,
+   "recall@3": 1.0,
+   "mrr": 1.0
+  },
+  "tickets/vector": {
+   "n": 16,
+   "recall@3": 1.0,
+   "mrr": 0.969
+  },
+  "tickets/hybrid": {
+   "n": 16,
+   "recall@3": 1.0,
+   "mrr": 1.0
+  },
+  "tickets/hybrid+rerank": {
+   "n": 16,
+   "recall@3": 1.0,
+   "mrr": 0.969
+  },
+  "paraphrases/bm25": {
+   "n": 12,
+   "recall@3": 0.833,
+   "mrr": 0.722
+  },
+  "paraphrases/vector": {
+   "n": 12,
+   "recall@3": 1.0,
+   "mrr": 0.958
+  },
+  "paraphrases/hybrid": {
+   "n": 12,
+   "recall@3": 1.0,
+   "mrr": 0.875
+  },
+  "paraphrases/hybrid+rerank": {
+   "n": 12,
+   "recall@3": 1.0,
+   "mrr": 1.0
+  }
+ },
+ "per_query": {
+  "tickets/bm25": [
+   {
+    "id": "T01",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#3",
+     "billing-refunds#1"
+    ]
+   },
+   {
+    "id": "T02",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#1",
+     "billing-plans#1"
+    ]
+   },
+   {
+    "id": "T03",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#1",
+     "billing-refunds#2",
+     "billing-refunds#4"
+    ]
+   },
+   {
+    "id": "T04",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#1",
+     "account-password-reset#4",
+     "account-password-reset#2"
+    ]
+   },
+   {
+    "id": "T05",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#4",
+     "account-password-reset#1",
+     "account-password-reset#3"
+    ]
+   },
+   {
+    "id": "T06",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-2fa#3",
+     "account-2fa#2",
+     "account-2fa#1"
+    ]
+   },
+   {
+    "id": "T07",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-sso#3",
+     "account-sso#1",
+     "account-cancel#2"
+    ]
+   },
+   {
+    "id": "T08",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-failed-payment#2",
+     "billing-failed-payment#1",
+     "billing-failed-payment#3"
+    ]
+   },
+   {
+    "id": "T09",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-invoices#2",
+     "billing-plans#2",
+     "data-export-delete#1"
+    ]
+   },
+   {
+    "id": "T10",
+    "first_gold_rank": 1,
+    "top3": [
+     "team-members#2",
+     "team-members#3",
+     "team-members#1"
+    ]
+   },
+   {
+    "id": "T11",
+    "first_gold_rank": 1,
+    "top3": [
+     "calendar-sync#2",
+     "calendar-sync#1",
+     "billing-failed-payment#1"
+    ]
+   },
+   {
+    "id": "T12",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#1",
+     "booking-reminders#2",
+     "billing-plans#1"
+    ]
+   },
+   {
+    "id": "T13",
+    "first_gold_rank": 1,
+    "top3": [
+     "integrations-api-webhooks#3",
+     "integrations-api-webhooks#2",
+     "integrations-api-webhooks#1"
+    ]
+   },
+   {
+    "id": "T14",
+    "first_gold_rank": 1,
+    "top3": [
+     "data-export-delete#3",
+     "data-export-delete#1",
+     "booking-reminders#2"
+    ]
+   },
+   {
+    "id": "T15",
+    "first_gold_rank": 1,
+    "top3": [
+     "integrations-zoom#1",
+     "integrations-zoom#2",
+     "booking-cancel-reschedule#1"
+    ]
+   },
+   {
+    "id": "T16",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#3",
+     "booking-reminders#2",
+     "booking-reminders#1"
+    ]
+   }
+  ],
+  "tickets/vector": [
+   {
+    "id": "T01",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#1",
+     "team-members#2"
+    ]
+   },
+   {
+    "id": "T02",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#1",
+     "account-cancel#1"
+    ]
+   },
+   {
+    "id": "T03",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#1",
+     "billing-refunds#2",
+     "billing-refunds#4"
+    ]
+   },
+   {
+    "id": "T04",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#1",
+     "account-password-reset#2",
+     "account-password-reset#4"
+    ]
+   },
+   {
+    "id": "T05",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#4",
+     "account-password-reset#3",
+     "account-password-reset#1"
+    ]
+   },
+   {
+    "id": "T06",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-2fa#3",
+     "account-2fa#2",
+     "account-2fa#1"
+    ]
+   },
+   {
+    "id": "T07",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-sso#1",
+     "account-sso#3",
+     "account-sso#4"
+    ]
+   },
+   {
+    "id": "T08",
+    "first_gold_rank": 2,
+    "top3": [
+     "booking-cancel-reschedule#2",
+     "billing-failed-payment#2",
+     "team-members#3"
+    ]
+   },
+   {
+    "id": "T09",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-invoices#2",
+     "billing-invoices#3",
+     "billing-invoices#1"
+    ]
+   },
+   {
+    "id": "T10",
+    "first_gold_rank": 1,
+    "top3": [
+     "team-members#2",
+     "billing-refunds#1",
+     "billing-plans#2"
+    ]
+   },
+   {
+    "id": "T11",
+    "first_gold_rank": 1,
+    "top3": [
+     "calendar-sync#2",
+     "calendar-sync#4",
+     "booking-cancel-reschedule#2"
+    ]
+   },
+   {
+    "id": "T12",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#1",
+     "booking-reminders#2",
+     "booking-reminders#3"
+    ]
+   },
+   {
+    "id": "T13",
+    "first_gold_rank": 1,
+    "top3": [
+     "integrations-api-webhooks#3",
+     "integrations-api-webhooks#2",
+     "integrations-api-webhooks#1"
+    ]
+   },
+   {
+    "id": "T14",
+    "first_gold_rank": 1,
+    "top3": [
+     "data-export-delete#3",
+     "data-export-delete#1",
+     "data-export-delete#2"
+    ]
+   },
+   {
+    "id": "T15",
+    "first_gold_rank": 1,
+    "top3": [
+     "integrations-zoom#2",
+     "integrations-zoom#1",
+     "booking-cancel-reschedule#1"
+    ]
+   },
+   {
+    "id": "T16",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#3",
+     "booking-reminders#2",
+     "booking-reminders#1"
+    ]
+   }
+  ],
+  "tickets/hybrid": [
+   {
+    "id": "T01",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#1",
+     "team-members#2"
+    ]
+   },
+   {
+    "id": "T02",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#1",
+     "billing-refunds#3"
+    ]
+   },
+   {
+    "id": "T03",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#1",
+     "billing-refunds#2",
+     "billing-refunds#4"
+    ]
+   },
+   {
+    "id": "T04",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#1",
+     "account-password-reset#4",
+     "account-password-reset#2"
+    ]
+   },
+   {
+    "id": "T05",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#4",
+     "account-password-reset#1",
+     "account-password-reset#3"
+    ]
+   },
+   {
+    "id": "T06",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-2fa#3",
+     "account-2fa#2",
+     "account-2fa#1"
+    ]
+   },
+   {
+    "id": "T07",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-sso#3",
+     "account-sso#1",
+     "account-sso#4"
+    ]
+   },
+   {
+    "id": "T08",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-failed-payment#2",
+     "booking-cancel-reschedule#2",
+     "team-members#3"
+    ]
+   },
+   {
+    "id": "T09",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-invoices#2",
+     "billing-plans#2",
+     "data-export-delete#1"
+    ]
+   },
+   {
+    "id": "T10",
+    "first_gold_rank": 1,
+    "top3": [
+     "team-members#2",
+     "team-members#3",
+     "billing-refunds#1"
+    ]
+   },
+   {
+    "id": "T11",
+    "first_gold_rank": 1,
+    "top3": [
+     "calendar-sync#2",
+     "calendar-sync#1",
+     "calendar-sync#4"
+    ]
+   },
+   {
+    "id": "T12",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#1",
+     "booking-reminders#2",
+     "billing-plans#1"
+    ]
+   },
+   {
+    "id": "T13",
+    "first_gold_rank": 1,
+    "top3": [
+     "integrations-api-webhooks#3",
+     "integrations-api-webhooks#2",
+     "integrations-api-webhooks#1"
+    ]
+   },
+   {
+    "id": "T14",
+    "first_gold_rank": 1,
+    "top3": [
+     "data-export-delete#3",
+     "data-export-delete#1",
+     "data-export-delete#2"
+    ]
+   },
+   {
+    "id": "T15",
+    "first_gold_rank": 1,
+    "top3": [
+     "integrations-zoom#1",
+     "integrations-zoom#2",
+     "booking-cancel-reschedule#1"
+    ]
+   },
+   {
+    "id": "T16",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#3",
+     "booking-reminders#2",
+     "booking-reminders#1"
+    ]
+   }
+  ],
+  "tickets/hybrid+rerank": [
+   {
+    "id": "T01",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#3",
+     "billing-refunds#4"
+    ]
+   },
+   {
+    "id": "T02",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#1",
+     "billing-refunds#3"
+    ]
+   },
+   {
+    "id": "T03",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#1",
+     "billing-refunds#2",
+     "billing-refunds#4"
+    ]
+   },
+   {
+    "id": "T04",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#1",
+     "account-password-reset#2",
+     "account-password-reset#4"
+    ]
+   },
+   {
+    "id": "T05",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#4",
+     "account-password-reset#1",
+     "account-password-reset#3"
+    ]
+   },
+   {
+    "id": "T06",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-2fa#3",
+     "account-2fa#2",
+     "account-2fa#1"
+    ]
+   },
+   {
+    "id": "T07",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-plans#1",
+     "account-sso#1",
+     "account-cancel#2"
+    ]
+   },
+   {
+    "id": "T08",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-failed-payment#2",
+     "billing-failed-payment#3",
+     "billing-failed-payment#1"
+    ]
+   },
+   {
+    "id": "T09",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-invoices#2",
+     "billing-plans#2",
+     "data-export-delete#1"
+    ]
+   },
+   {
+    "id": "T10",
+    "first_gold_rank": 1,
+    "top3": [
+     "team-members#2",
+     "billing-refunds#1",
+     "account-cancel#1"
+    ]
+   },
+   {
+    "id": "T11",
+    "first_gold_rank": 1,
+    "top3": [
+     "calendar-sync#2",
+     "calendar-sync#1",
+     "calendar-sync#3"
+    ]
+   },
+   {
+    "id": "T12",
+    "first_gold_rank": 2,
+    "top3": [
+     "billing-plans#1",
+     "booking-reminders#1",
+     "booking-reminders#2"
+    ]
+   },
+   {
+    "id": "T13",
+    "first_gold_rank": 1,
+    "top3": [
+     "integrations-api-webhooks#3",
+     "integrations-api-webhooks#2",
+     "integrations-api-webhooks#1"
+    ]
+   },
+   {
+    "id": "T14",
+    "first_gold_rank": 1,
+    "top3": [
+     "data-export-delete#1",
+     "data-export-delete#3",
+     "billing-invoices#2"
+    ]
+   },
+   {
+    "id": "T15",
+    "first_gold_rank": 1,
+    "top3": [
+     "integrations-zoom#2",
+     "integrations-zoom#1",
+     "booking-cancel-reschedule#1"
+    ]
+   },
+   {
+    "id": "T16",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#3",
+     "booking-reminders#2",
+     "booking-reminders#1"
+    ]
+   }
+  ],
+  "paraphrases/bm25": [
+   {
+    "id": "Q01",
+    "first_gold_rank": 4,
+    "top3": [
+     "billing-refunds#1",
+     "account-password-reset#4",
+     "account-password-reset#2"
+    ]
+   },
+   {
+    "id": "Q02",
+    "first_gold_rank": 3,
+    "top3": [
+     "account-cancel#2",
+     "account-cancel#1",
+     "billing-refunds#3"
+    ]
+   },
+   {
+    "id": "Q03",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#1",
+     "billing-refunds#3",
+     "account-password-reset#2"
+    ]
+   },
+   {
+    "id": "Q04",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-sso#1",
+     "account-password-reset#3",
+     "calendar-sync#3"
+    ]
+   },
+   {
+    "id": "Q05",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-failed-payment#2",
+     "billing-invoices#3",
+     "billing-refunds#1"
+    ]
+   },
+   {
+    "id": "Q06",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-invoices#1",
+     "billing-plans#2",
+     "billing-invoices#2"
+    ]
+   },
+   {
+    "id": "Q07",
+    "first_gold_rank": 2,
+    "top3": [
+     "booking-reminders#1",
+     "billing-plans#1",
+     "account-sso#3"
+    ]
+   },
+   {
+    "id": "Q08",
+    "first_gold_rank": 4,
+    "top3": [
+     "booking-reminders#2",
+     "team-members#3",
+     "data-export-delete#2"
+    ]
+   },
+   {
+    "id": "Q09",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#2",
+     "account-password-reset#2",
+     "account-2fa#2"
+    ]
+   },
+   {
+    "id": "Q10",
+    "first_gold_rank": 1,
+    "top3": [
+     "calendar-sync#2",
+     "integrations-zoom#1",
+     "calendar-sync#1"
+    ]
+   },
+   {
+    "id": "Q11",
+    "first_gold_rank": 3,
+    "top3": [
+     "billing-invoices#2",
+     "account-2fa#4",
+     "data-export-delete#1"
+    ]
+   },
+   {
+    "id": "Q12",
+    "first_gold_rank": 1,
+    "top3": [
+     "team-members#2",
+     "team-members#3",
+     "calendar-sync#2"
+    ]
+   }
+  ],
+  "paraphrases/vector": [
+   {
+    "id": "Q01",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-cancel#1",
+     "billing-refunds#1",
+     "team-members#2"
+    ]
+   },
+   {
+    "id": "Q02",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#1",
+     "billing-refunds#3"
+    ]
+   },
+   {
+    "id": "Q03",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#3",
+     "account-password-reset#1",
+     "account-password-reset#2"
+    ]
+   },
+   {
+    "id": "Q04",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-sso#1",
+     "account-sso#2",
+     "account-2fa#4"
+    ]
+   },
+   {
+    "id": "Q05",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-failed-payment#2",
+     "billing-refunds#4",
+     "account-cancel#1"
+    ]
+   },
+   {
+    "id": "Q06",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-invoices#1",
+     "billing-invoices#2",
+     "billing-plans#2"
+    ]
+   },
+   {
+    "id": "Q07",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-plans#1",
+     "billing-plans#2",
+     "booking-reminders#1"
+    ]
+   },
+   {
+    "id": "Q08",
+    "first_gold_rank": 2,
+    "top3": [
+     "team-members#3",
+     "booking-cancel-reschedule#1",
+     "calendar-sync#2"
+    ]
+   },
+   {
+    "id": "Q09",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#2",
+     "booking-cancel-reschedule#1",
+     "booking-reminders#1"
+    ]
+   },
+   {
+    "id": "Q10",
+    "first_gold_rank": 1,
+    "top3": [
+     "calendar-sync#2",
+     "team-members#3",
+     "billing-failed-payment#2"
+    ]
+   },
+   {
+    "id": "Q11",
+    "first_gold_rank": 1,
+    "top3": [
+     "data-export-delete#1",
+     "calendar-sync#2",
+     "calendar-sync#4"
+    ]
+   },
+   {
+    "id": "Q12",
+    "first_gold_rank": 1,
+    "top3": [
+     "team-members#2",
+     "account-cancel#1",
+     "account-cancel#2"
+    ]
+   }
+  ],
+  "paraphrases/hybrid": [
+   {
+    "id": "Q01",
+    "first_gold_rank": 2,
+    "top3": [
+     "billing-refunds#1",
+     "account-cancel#1",
+     "account-password-reset#4"
+    ]
+   },
+   {
+    "id": "Q02",
+    "first_gold_rank": 2,
+    "top3": [
+     "account-cancel#1",
+     "billing-refunds#3",
+     "account-cancel#2"
+    ]
+   },
+   {
+    "id": "Q03",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#1",
+     "account-password-reset#2",
+     "account-2fa#2"
+    ]
+   },
+   {
+    "id": "Q04",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-sso#1",
+     "account-password-reset#3",
+     "calendar-sync#3"
+    ]
+   },
+   {
+    "id": "Q05",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-failed-payment#2",
+     "billing-refunds#4",
+     "billing-failed-payment#3"
+    ]
+   },
+   {
+    "id": "Q06",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-invoices#1",
+     "billing-plans#2",
+     "billing-invoices#2"
+    ]
+   },
+   {
+    "id": "Q07",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-plans#1",
+     "booking-reminders#1",
+     "calendar-sync#4"
+    ]
+   },
+   {
+    "id": "Q08",
+    "first_gold_rank": 2,
+    "top3": [
+     "team-members#3",
+     "booking-cancel-reschedule#1",
+     "booking-reminders#2"
+    ]
+   },
+   {
+    "id": "Q09",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#2",
+     "account-password-reset#2",
+     "account-2fa#2"
+    ]
+   },
+   {
+    "id": "Q10",
+    "first_gold_rank": 1,
+    "top3": [
+     "calendar-sync#2",
+     "booking-cancel-reschedule#1",
+     "booking-cancel-reschedule#2"
+    ]
+   },
+   {
+    "id": "Q11",
+    "first_gold_rank": 1,
+    "top3": [
+     "data-export-delete#1",
+     "billing-invoices#2",
+     "account-2fa#4"
+    ]
+   },
+   {
+    "id": "Q12",
+    "first_gold_rank": 1,
+    "top3": [
+     "team-members#2",
+     "team-members#3",
+     "account-cancel#1"
+    ]
+   }
+  ],
+  "paraphrases/hybrid+rerank": [
+   {
+    "id": "Q01",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-cancel#1",
+     "billing-refunds#1",
+     "billing-refunds#4"
+    ]
+   },
+   {
+    "id": "Q02",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-refunds#2",
+     "billing-refunds#3",
+     "account-cancel#1"
+    ]
+   },
+   {
+    "id": "Q03",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-password-reset#1",
+     "account-password-reset#2",
+     "account-password-reset#3"
+    ]
+   },
+   {
+    "id": "Q04",
+    "first_gold_rank": 1,
+    "top3": [
+     "account-sso#1",
+     "billing-plans#1",
+     "account-sso#2"
+    ]
+   },
+   {
+    "id": "Q05",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-failed-payment#2",
+     "billing-failed-payment#3",
+     "account-cancel#1"
+    ]
+   },
+   {
+    "id": "Q06",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-invoices#2",
+     "billing-invoices#1",
+     "billing-plans#2"
+    ]
+   },
+   {
+    "id": "Q07",
+    "first_gold_rank": 1,
+    "top3": [
+     "billing-plans#1",
+     "booking-reminders#1",
+     "calendar-sync#4"
+    ]
+   },
+   {
+    "id": "Q08",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-cancel-reschedule#1",
+     "booking-cancel-reschedule#2",
+     "team-members#3"
+    ]
+   },
+   {
+    "id": "Q09",
+    "first_gold_rank": 1,
+    "top3": [
+     "booking-reminders#2",
+     "booking-reminders#1",
+     "booking-reminders#3"
+    ]
+   },
+   {
+    "id": "Q10",
+    "first_gold_rank": 1,
+    "top3": [
+     "calendar-sync#2",
+     "booking-cancel-reschedule#1",
+     "booking-cancel-reschedule#2"
+    ]
+   },
+   {
+    "id": "Q11",
+    "first_gold_rank": 1,
+    "top3": [
+     "data-export-delete#1",
+     "billing-invoices#2",
+     "account-2fa#4"
+    ]
+   },
+   {
+    "id": "Q12",
+    "first_gold_rank": 1,
+    "top3": [
+     "team-members#2",
+     "team-members#3",
+     "team-members#1"
+    ]
+   }
+  ]
+ },
+ "rerank_usage": {
+  "calls": 28,
+  "input_tokens": 13820,
+  "output_tokens": 1152
+ }
+}

@@ -1,0 +1,257 @@
+[
+ {
+  "id": "O1",
+  "bucket": "WAITING ON YOU",
+  "who": "Tom / Fenwick Mills",
+  "what": "Sign off the final drawings so production can start (needed this week to hit Nov 20)",
+  "source_msgs": [
+   8,
+   9,
+   20
+  ],
+  "closed": false,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "drawing"
+  ]
+ },
+ {
+  "id": "O2",
+  "bucket": "WAITING ON YOU",
+  "who": "Liam / Fenwick Mills",
+  "what": "Give the Austin store vs warehouse unit split",
+  "source_msgs": [
+   10,
+   11,
+   19
+  ],
+  "closed": false,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "austin",
+   "warehouse"
+  ]
+ },
+ {
+  "id": "O3",
+  "bucket": "WAITING ON OTHERS",
+  "who": "Tom / Fenwick Mills",
+  "what": "Send the walnut certificate of origin for customs",
+  "source_msgs": [
+   12,
+   13,
+   21
+  ],
+  "closed": false,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "certificate"
+  ]
+ },
+ {
+  "id": "O4",
+  "bucket": "WAITING ON OTHERS",
+  "who": "Tom / Fenwick Mills",
+  "what": "Answer whether the remaining balance is due before shipping or on delivery",
+  "source_msgs": [
+   25
+  ],
+  "closed": false,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "balance"
+  ]
+ },
+ {
+  "id": "O5",
+  "bucket": "NOBODY ANSWERED",
+  "who": "Tom / Fenwick Mills",
+  "what": "Warehouse dock hours",
+  "source_msgs": [
+   22
+  ],
+  "closed": false,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "dock"
+  ]
+ },
+ {
+  "id": "C1",
+  "what": "Quote by Friday",
+  "source_msgs": [
+   2,
+   3
+  ],
+  "closed": true,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "quote by friday"
+  ]
+ },
+ {
+  "id": "C2",
+  "what": "Confirm matte finish",
+  "source_msgs": [
+   4,
+   5
+  ],
+  "closed": true,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "matte"
+  ]
+ },
+ {
+  "id": "C3",
+  "what": "Deposit $11,400",
+  "source_msgs": [
+   6,
+   7
+  ],
+  "closed": true,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "deposit"
+  ]
+ },
+ {
+  "id": "C4",
+  "what": "Price for 50 stools",
+  "source_msgs": [
+   14,
+   15
+  ],
+  "closed": true,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "stool"
+  ]
+ },
+ {
+  "id": "C5",
+  "what": "Updated invoice",
+  "source_msgs": [
+   17,
+   18
+  ],
+  "closed": true,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "updated invoice"
+  ]
+ },
+ {
+  "id": "C6",
+  "what": "Firm ship date",
+  "source_msgs": [
+   23,
+   24
+  ],
+  "closed": true,
+  "chat": "oakline-fenwick-chat.txt",
+  "keywords": [
+   "ship date"
+  ]
+ },
+ {
+  "id": "L1",
+  "chat": "oakline-landlord-chat.txt",
+  "bucket": "WAITING ON YOU",
+  "who": "Marco / Harbor Properties",
+  "what": "Sign the Austin lease renewal by Nov 15",
+  "source_msgs": [
+   1,
+   2,
+   5
+  ],
+  "closed": false,
+  "keywords": [
+   "lease|renewal"
+  ]
+ },
+ {
+  "id": "L2",
+  "chat": "oakline-landlord-chat.txt",
+  "bucket": "WAITING ON OTHERS",
+  "who": "Marco / Harbor Properties",
+  "what": "Send the 2025 utility reconciliation",
+  "source_msgs": [
+   6,
+   7
+  ],
+  "closed": false,
+  "keywords": [
+   "utility|reconciliation"
+  ]
+ },
+ {
+  "id": "LC1",
+  "chat": "oakline-landlord-chat.txt",
+  "what": "Fix back door lock",
+  "source_msgs": [
+   3,
+   4
+  ],
+  "closed": true,
+  "keywords": [
+   "lock"
+  ]
+ },
+ {
+  "id": "A1",
+  "chat": "oakline-agency-chat.txt",
+  "bucket": "WAITING ON YOU",
+  "who": "Jen / Brightline Agency",
+  "what": "Send walnut table photos for the shoot (Ana said she would)",
+  "source_msgs": [
+   3,
+   4,
+   6
+  ],
+  "closed": false,
+  "keywords": [
+   "photo"
+  ]
+ },
+ {
+  "id": "A2",
+  "chat": "oakline-agency-chat.txt",
+  "bucket": "WAITING ON YOU",
+  "who": "Jen / Brightline Agency",
+  "what": "Approve the $6,500 November media budget",
+  "source_msgs": [
+   5
+  ],
+  "closed": false,
+  "keywords": [
+   "budget|6,500|6500"
+  ]
+ },
+ {
+  "id": "AC1",
+  "chat": "oakline-agency-chat.txt",
+  "what": "Pick a campaign concept",
+  "source_msgs": [
+   1,
+   2
+  ],
+  "closed": true,
+  "keywords": [
+   "concept"
+  ]
+ },
+ {
+  "id": "AC2",
+  "chat": "oakline-agency-chat.txt",
+  "what": "Date for first ad drafts",
+  "source_msgs": [
+   7,
+   8
+  ],
+  "closed": true,
+  "keywords": [
+   "draft"
+  ]
+ }
+]

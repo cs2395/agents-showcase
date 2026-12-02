@@ -1,0 +1,6 @@
+traces/
+outbox/
+__pycache__/
+*.pyc
+.venv/
+.env
