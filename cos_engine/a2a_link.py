@@ -82,6 +82,8 @@ BRIEF = """You are a Meeting Prep agent for a busy executive. AI is for reasonin
 every fact below comes from the Chief of Staff agent's cited answers (msg#N). Keep the msg# citations.
 Write a short brief for: {meeting}
 Sections: 1) Where things stand (2 lines) 2) They owe us 3) We owe them 4) Talking points (3) 5) Questions to ask (2).
+Direction check (most common mistake): whoever is ASKED to deliver something owes it. If {person} asked us for X, X goes under
+"We owe them"; if we asked {person} for X, it goes under "They owe us". Never list the same item under both.
 Plain text, under 18 lines. If a fact is not in the answers, leave it out."""
 
 
@@ -93,5 +95,5 @@ async def meeting_prep_brief(person: str, meeting: str, base_url: str, llm) -> d
         qa.append({"q": q, "a": await ask_cos_agent(q, base_url)})
     notes = "\n\n".join(f"Q: {x['q']}\nA: {x['a']}" for x in qa)
     import asyncio
-    brief = await asyncio.to_thread(llm.chat, BRIEF.format(meeting=meeting), notes, 900)
+    brief = await asyncio.to_thread(llm.chat, BRIEF.format(meeting=meeting, person=person), notes, 900)
     return {"qa": qa, "brief": brief.strip()}
