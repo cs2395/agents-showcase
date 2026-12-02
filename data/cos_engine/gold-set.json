@@ -1,0 +1,101 @@
+[
+ {
+  "id": "O1",
+  "bucket": "WAITING ON YOU",
+  "who": "Tom / Fenwick Mills",
+  "what": "Sign off the final drawings so production can start (needed this week to hit Nov 20)",
+  "quote": "",
+  "closed": false,
+  "source_msg": 8
+ },
+ {
+  "id": "O2",
+  "bucket": "WAITING ON YOU",
+  "who": "Liam / Fenwick Mills",
+  "what": "Give the Austin store vs warehouse unit split",
+  "quote": "",
+  "closed": false,
+  "source_msg": 10
+ },
+ {
+  "id": "O3",
+  "bucket": "WAITING ON OTHERS",
+  "who": "Tom / Fenwick Mills",
+  "what": "Send the walnut certificate of origin for customs",
+  "quote": "",
+  "closed": false,
+  "source_msg": 12
+ },
+ {
+  "id": "O4",
+  "bucket": "WAITING ON OTHERS",
+  "who": "Tom / Fenwick Mills",
+  "what": "Answer whether the remaining balance is due before shipping or on delivery",
+  "quote": "",
+  "closed": false,
+  "source_msg": 25
+ },
+ {
+  "id": "O5",
+  "bucket": "NOBODY ANSWERED",
+  "who": "Tom / Fenwick Mills",
+  "what": "Warehouse dock hours",
+  "quote": "",
+  "closed": false,
+  "source_msg": 22
+ },
+ {
+  "id": "C1",
+  "bucket": "WAITING ON YOU",
+  "who": "",
+  "what": "Quote by Friday",
+  "quote": "",
+  "closed": true,
+  "source_msg": 2
+ },
+ {
+  "id": "C2",
+  "bucket": "WAITING ON YOU",
+  "who": "",
+  "what": "Confirm matte finish",
+  "quote": "",
+  "closed": true,
+  "source_msg": 4
+ },
+ {
+  "id": "C3",
+  "bucket": "WAITING ON YOU",
+  "who": "",
+  "what": "Deposit $11,400",
+  "quote": "",
+  "closed": true,
+  "source_msg": 6
+ },
+ {
+  "id": "C4",
+  "bucket": "WAITING ON YOU",
+  "who": "",
+  "what": "Price for 50 stools",
+  "quote": "",
+  "closed": true,
+  "source_msg": 14
+ },
+ {
+  "id": "C5",
+  "bucket": "WAITING ON YOU",
+  "who": "",
+  "what": "Updated invoice",
+  "quote": "",
+  "closed": true,
+  "source_msg": 17
+ },
+ {
+  "id": "C6",
+  "bucket": "WAITING ON YOU",
+  "who": "",
+  "what": "Firm ship date",
+  "quote": "",
+  "closed": true,
+  "source_msg": 23
+ }
+]

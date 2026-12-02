@@ -1,0 +1,6 @@
+{"ts": "2026-10-01T10:00:00+00:00", "who": "c1", "text": "Can you send the price for the gift box?", "type": "text"}
+{"ts": "2026-10-01T10:05:00+00:00", "who": "o1", "text": "Will check with the team", "type": "text"}
+{"ts": "2026-10-02T09:00:00+00:00", "who": "o1", "text": "@c1 please send the $5,000 deposit so we can start", "type": "text"}
+{"ts": "2026-10-02T09:30:00+00:00", "who": "c1", "text": "joined", "type": "system"}
+{"ts": "2026-10-03T12:00:00+00:00", "who": "c1", "text": "What is the tracking number for the samples?", "type": "text"}
+{"ts": "2026-10-03T12:10:00+00:00", "who": "o2", "text": "Tracking 1Z999 for the samples", "type": "text"}

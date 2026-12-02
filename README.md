@@ -114,3 +114,10 @@ OPENROUTER_API_KEY=... python evals/run_cos_eval.py    # parallel vs single, 3 r
 ```
 
 Design notes: final answers go through a `submit_answer` tool whose arguments are a Pydantic model (`SupportAnswer`), because open models are more reliable at tool arguments than at free-form JSON; an answer with no citation is rejected unless it escalates.
+
+## Chief of Staff engine (`cos_engine/`): the same skills on the real CoS agent
+
+The code that now runs the real Chief of Staff agent: hybrid RAG with a reranker, a LangGraph parallel open-loops graph
+(3 specialist readers + parallel RAG closure checks + critic), an A2A link to a Meeting Prep agent, and LLM-judge calibration.
+On the real 368-message customer chat: **Recall@3 9/20 -> 16/20**, **open-loops checks 8 -> 10 of 14 on all 3 runs**.
+Details and reproducible made-up-data runs: [cos_engine/README.md](cos_engine/README.md).

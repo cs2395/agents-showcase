@@ -1,0 +1,32 @@
+[
+ {
+  "q": "What is the stool price we agreed?",
+  "gold": [
+   15
+  ]
+ },
+ {
+  "q": "When will it ship?",
+  "gold": [
+   24
+  ]
+ },
+ {
+  "q": "How much deposit did we pay and when?",
+  "gold": [
+   6
+  ]
+ },
+ {
+  "q": "What finish did we confirm?",
+  "gold": [
+   5
+  ]
+ },
+ {
+  "q": "What's the total on the latest invoice?",
+  "gold": [
+   18
+  ]
+ }
+]
