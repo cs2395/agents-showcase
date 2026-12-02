@@ -31,6 +31,7 @@ flowchart LR
 ```
 
 Success targets and what the agents may do alone: [docs/success-sheet.md](docs/success-sheet.md).
+See also: [docs/when-not-rag.md](docs/when-not-rag.md) for when this repo uses retrieval vs full-context vs a tool lookup.
 
 ## Results: docs agent (DeepSeek V4 Flash via OpenRouter, temperature 0)
 
@@ -67,9 +68,31 @@ Takeaway: keyword search is enough when customers use the docs' words; meaning-b
 | Setup | Open items found | Settled items wrongly shown | Seconds | Tokens (in/out) | AI calls |
 |---|---|---|---|---|---|
 | Parallel: 3 extractors + 1 merger | **9/9 in all 3 runs** | 1 (AC2) in 3/3 runs | 4.8–6.8 (extract step 1.9) | ~4.7k / 1.4k | 4 |
+| Same flow as a LangGraph StateGraph (`cos_graph.py`) | **9/9 in all 3 runs** | 1 (AC2) in 2/3 runs | 4.4–6.8 | ~4.7k / 1.3k | 4 |
 | One agent reads all groups | 8/9 (missed A2 twice, L1 once) | 1 (AC2) in 1/3 runs | 2.6–3.8 | ~2.1k / 0.5k | 1 |
 
+LangGraph version: `START --Send per chat--> extract (parallel) --> collect --route--> merge | empty --> END`. Typed state, an `operator.add` reducer collects the parallel results, and a conditional edge skips the merge call when every chat is settled. Same quality and cost as the plain-asyncio version, so the framework adds structure (inspectable graph, routing) without changing results.
+
+```mermaid
+graph TD
+  S([start]) -. Send per chat .-> E[extract x N, parallel]
+  E --> C[collect]
+  C -. items found .-> M[merge]
+  C -. nothing open .-> X[empty]
+  M --> F([end])
+  X --> F
+```
+
 Takeaways: per-group agents never missed an item (each reads a short, focused chat), at ~2.3x the tokens (still ~0.1¢ per run). On 3 small groups the merge step makes parallel slower end to end; extraction alone is faster, and the gap grows with more groups because extractors run at the same time. AC2 ("when are drafts ready?" → "Drafts by Nov 6") is a judgment call: the question was answered but the drafts are not delivered yet.
+
+## A2A link: CoS agent asks the docs agent
+
+`src/support_agent/a2a_link.py` serves the docs agent over the **A2A protocol** (Agent2Agent, a2a-sdk 1.4):
+- **Agent Card** at `/.well-known/agent-card.json`: name, skill `answer_help_question`, JSON-RPC endpoint, protocol version.
+- **JSON-RPC `SendMessage`** at `/a2a`: runs the cited-answer docs agent, returns its answer as an A2A message.
+- **Client** `ask_docs_agent(question, base_url)`: discovers the card, then sends the question. The CoS side imports nothing from the docs agent, so the two can run as separate services or teams.
+
+Live run (`python evals/demo_a2a.py`): CoS forwards "we bought the annual Team plan 9 days ago, can we get a refund?" → docs agent answers "within the 14-day window … full refund", citing `billing-refunds#2,#3,#4`, no escalation, 6.3 s. Offline test: `tests/test_a2a_link.py` does the full HTTP round trip with a stub answer.
 
 ## MCP server
 
