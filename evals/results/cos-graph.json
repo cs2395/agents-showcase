@@ -1,0 +1,48 @@
+[
+ {
+  "mode": "graph",
+  "run": 1,
+  "found": "9/9",
+  "leaked": [
+   "AC2"
+  ],
+  "missed": [],
+  "score": 17,
+  "out_of": 18,
+  "items_shown": 10,
+  "seconds": 4.4,
+  "input_tokens": 4692,
+  "output_tokens": 1406,
+  "agent_calls": 4
+ },
+ {
+  "mode": "graph",
+  "run": 2,
+  "found": "9/9",
+  "leaked": [
+   "AC2"
+  ],
+  "missed": [],
+  "score": 17,
+  "out_of": 18,
+  "items_shown": 10,
+  "seconds": 6.8,
+  "input_tokens": 4709,
+  "output_tokens": 1369,
+  "agent_calls": 4
+ },
+ {
+  "mode": "graph",
+  "run": 3,
+  "found": "9/9",
+  "leaked": [],
+  "missed": [],
+  "score": 18,
+  "out_of": 18,
+  "items_shown": 9,
+  "seconds": 4.4,
+  "input_tokens": 4662,
+  "output_tokens": 1134,
+  "agent_calls": 4
+ }
+]

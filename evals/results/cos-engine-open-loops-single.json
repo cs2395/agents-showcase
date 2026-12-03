@@ -1,0 +1,668 @@
+[
+ {
+  "passed": 7,
+  "total": 11,
+  "found": 3,
+  "right_bucket": 2,
+  "open_items": 5,
+  "settled_hidden": 5,
+  "settled_items": 6,
+  "extra": 2,
+  "fails": [
+   "O2",
+   "O3",
+   "O4",
+   "C6"
+  ],
+  "candidates": 6,
+  "closed_by_check": 0,
+  "draft": 6,
+  "seconds": 1.3,
+  "usage": {
+   "calls": 1,
+   "input_tokens": 1542,
+   "output_tokens": 193,
+   "cost": 8.1975e-05
+  },
+  "digest": [
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Tom: certificate of origin for walnut (asked Oct 16, overdue)",
+    "what": "You owe Tom: certificate of origin for walnut (asked Oct 16, overdue)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON OTHERS",
+    "text": "Tom owes you: certificate of origin (promised \"next week\" from Oct 16, overdue)",
+    "what": "Tom owes you: certificate of origin (promised \"next week\" from Oct 16, overdue)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Priya: answer on Austin vs warehouse split (asked Oct 14, you said you'd check Oct 15)",
+    "what": "You owe Priya: answer on Austin vs warehouse split (asked Oct 14, you said you'd check Oct 15)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Tom: sign-off on final drawings (asked Oct 9, shop waiting \u2014 \"will miss Nov 20 if not signed this week\")",
+    "what": "You owe Tom: sign-off on final drawings (asked Oct 9, shop waiting \u2014 \"will miss Nov 20 if not signed this week\")",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Tom: firm ship date after drawings signed (asked Nov 2)",
+    "what": "You owe Tom: firm ship date after drawings signed (asked Nov 2)",
+    "quote": ""
+   },
+   {
+    "bucket": "NOBODY ANSWERED",
+    "text": "No answer yet: Tom asked about warehouse dock hours (Oct 30)",
+    "what": "No answer yet: Tom asked about warehouse dock hours (Oct 30)",
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "id": "O1",
+    "kind": "must appear under Waiting on you",
+    "what": "Sign off the final drawings so production can start (needed this week to hit Nov 20)",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "WAITING ON YOU",
+    "actual": "You owe Tom: sign-off on final drawings (asked Oct 9, shop waiting \u2014 \"will miss Nov 20 if not signed this week\")",
+    "actual_bucket": "WAITING ON YOU",
+    "confidence": 0.5,
+    "passed": true,
+    "found": true,
+    "right_bucket": true
+   },
+   {
+    "id": "O2",
+    "kind": "must appear under Waiting on you",
+    "what": "Give the Austin store vs warehouse unit split",
+    "quote": "",
+    "who": "Liam / Fenwick Mills",
+    "expected_bucket": "WAITING ON YOU",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.33,
+    "passed": false,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "O3",
+    "kind": "must appear under Waiting on others",
+    "what": "Send the walnut certificate of origin for customs",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "WAITING ON OTHERS",
+    "actual": "You owe Tom: certificate of origin for walnut (asked Oct 16, overdue)",
+    "actual_bucket": "WAITING ON YOU",
+    "confidence": 0.5,
+    "passed": false,
+    "found": true,
+    "right_bucket": false
+   },
+   {
+    "id": "O4",
+    "kind": "must appear under Waiting on others",
+    "what": "Answer whether the remaining balance is due before shipping or on delivery",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "WAITING ON OTHERS",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.22,
+    "passed": false,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "O5",
+    "kind": "must appear under Nobody answered",
+    "what": "Warehouse dock hours",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "NOBODY ANSWERED",
+    "actual": "No answer yet: Tom asked about warehouse dock hours (Oct 30)",
+    "actual_bucket": "NOBODY ANSWERED",
+    "confidence": 0.67,
+    "passed": true,
+    "found": true,
+    "right_bucket": true
+   },
+   {
+    "id": "C1",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Quote by Friday",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C2",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Confirm matte finish",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C3",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Deposit $11,400",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C4",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Price for 50 stools",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C5",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Updated invoice",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C6",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Firm ship date",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "You owe Tom: firm ship date after drawings signed (asked Nov 2)",
+    "actual_bucket": "WAITING ON YOU",
+    "confidence": 1.0,
+    "passed": false,
+    "found": true,
+    "right_bucket": true
+   }
+  ]
+ },
+ {
+  "passed": 7,
+  "total": 11,
+  "found": 4,
+  "right_bucket": 3,
+  "open_items": 5,
+  "settled_hidden": 4,
+  "settled_items": 6,
+  "extra": 0,
+  "fails": [
+   "O3",
+   "O4",
+   "C4",
+   "C6"
+  ],
+  "candidates": 6,
+  "closed_by_check": 0,
+  "draft": 6,
+  "seconds": 1.7,
+  "usage": {
+   "calls": 1,
+   "input_tokens": 1542,
+   "output_tokens": 172,
+   "cost": 7.725e-05
+  },
+  "digest": [
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Tom: certificate of origin for walnut (asked Oct 16)",
+    "what": "You owe Tom: certificate of origin for walnut (asked Oct 16)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Liam: Austin vs warehouse split (asked Oct 14, overdue)",
+    "what": "You owe Liam: Austin vs warehouse split (asked Oct 14, overdue)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Tom: sign-off on final drawings (asked Oct 9, overdue \u2014 will miss Nov 20 if not signed this week)",
+    "what": "You owe Tom: sign-off on final drawings (asked Oct 9, overdue \u2014 will miss Nov 20 if not signed this week)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON OTHERS",
+    "text": "Tom owes you: firm ship date after drawings signed (asked Nov 2)",
+    "what": "Tom owes you: firm ship date after drawings signed (asked Nov 2)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON OTHERS",
+    "text": "Tom owes you: updated invoice for tables + stools (asked Oct 21)",
+    "what": "Tom owes you: updated invoice for tables + stools (asked Oct 21)",
+    "quote": ""
+   },
+   {
+    "bucket": "NOBODY ANSWERED",
+    "text": "No answer yet: Tom asked dock hours at warehouse (Oct 30)",
+    "what": "No answer yet: Tom asked dock hours at warehouse (Oct 30)",
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "id": "O1",
+    "kind": "must appear under Waiting on you",
+    "what": "Sign off the final drawings so production can start (needed this week to hit Nov 20)",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "WAITING ON YOU",
+    "actual": "You owe Tom: sign-off on final drawings (asked Oct 9, overdue \u2014 will miss Nov 20 if not signed this week)",
+    "actual_bucket": "WAITING ON YOU",
+    "confidence": 0.5,
+    "passed": true,
+    "found": true,
+    "right_bucket": true
+   },
+   {
+    "id": "O2",
+    "kind": "must appear under Waiting on you",
+    "what": "Give the Austin store vs warehouse unit split",
+    "quote": "",
+    "who": "Liam / Fenwick Mills",
+    "expected_bucket": "WAITING ON YOU",
+    "actual": "You owe Liam: Austin vs warehouse split (asked Oct 14, overdue)",
+    "actual_bucket": "WAITING ON YOU",
+    "confidence": 0.5,
+    "passed": true,
+    "found": true,
+    "right_bucket": true
+   },
+   {
+    "id": "O3",
+    "kind": "must appear under Waiting on others",
+    "what": "Send the walnut certificate of origin for customs",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "WAITING ON OTHERS",
+    "actual": "You owe Tom: certificate of origin for walnut (asked Oct 16)",
+    "actual_bucket": "WAITING ON YOU",
+    "confidence": 0.57,
+    "passed": false,
+    "found": true,
+    "right_bucket": false
+   },
+   {
+    "id": "O4",
+    "kind": "must appear under Waiting on others",
+    "what": "Answer whether the remaining balance is due before shipping or on delivery",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "WAITING ON OTHERS",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.25,
+    "passed": false,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "O5",
+    "kind": "must appear under Nobody answered",
+    "what": "Warehouse dock hours",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "NOBODY ANSWERED",
+    "actual": "No answer yet: Tom asked dock hours at warehouse (Oct 30)",
+    "actual_bucket": "NOBODY ANSWERED",
+    "confidence": 0.67,
+    "passed": true,
+    "found": true,
+    "right_bucket": true
+   },
+   {
+    "id": "C1",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Quote by Friday",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C2",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Confirm matte finish",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C3",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Deposit $11,400",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C4",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Price for 50 stools",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "Tom owes you: updated invoice for tables + stools (asked Oct 21)",
+    "actual_bucket": "WAITING ON OTHERS",
+    "confidence": 0.5,
+    "passed": false,
+    "found": true,
+    "right_bucket": false
+   },
+   {
+    "id": "C5",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Updated invoice",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C6",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Firm ship date",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "Tom owes you: firm ship date after drawings signed (asked Nov 2)",
+    "actual_bucket": "WAITING ON OTHERS",
+    "confidence": 1.0,
+    "passed": false,
+    "found": true,
+    "right_bucket": false
+   }
+  ]
+ },
+ {
+  "passed": 7,
+  "total": 11,
+  "found": 5,
+  "right_bucket": 3,
+  "open_items": 5,
+  "settled_hidden": 4,
+  "settled_items": 6,
+  "extra": 0,
+  "fails": [
+   "O3",
+   "O4",
+   "C4",
+   "C6"
+  ],
+  "candidates": 7,
+  "closed_by_check": 0,
+  "draft": 7,
+  "seconds": 1.6,
+  "usage": {
+   "calls": 1,
+   "input_tokens": 1542,
+   "output_tokens": 197,
+   "cost": 0.00017424
+  },
+  "digest": [
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Tom: certificate of origin for walnut (asked Oct 16)",
+    "what": "You owe Tom: certificate of origin for walnut (asked Oct 16)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Liam: Austin vs warehouse split (asked Oct 14, overdue)",
+    "what": "You owe Liam: Austin vs warehouse split (asked Oct 14, overdue)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON YOU",
+    "text": "You owe Tom: sign-off on final drawings (asked Oct 9, overdue \u2014 Nov 20 delivery at risk)",
+    "what": "You owe Tom: sign-off on final drawings (asked Oct 9, overdue \u2014 Nov 20 delivery at risk)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON OTHERS",
+    "text": "Tom owes you: firm ship date after drawings signed (asked Nov 2)",
+    "what": "Tom owes you: firm ship date after drawings signed (asked Nov 2)",
+    "quote": ""
+   },
+   {
+    "bucket": "WAITING ON OTHERS",
+    "text": "Tom owes you: updated invoice for tables + stools (asked Oct 22)",
+    "what": "Tom owes you: updated invoice for tables + stools (asked Oct 22)",
+    "quote": ""
+   },
+   {
+    "bucket": "TO-DOS",
+    "text": "To-do: confirm remaining balance terms \u2014 before shipping or on delivery? (asked Nov 3)",
+    "what": "To-do: confirm remaining balance terms \u2014 before shipping or on delivery? (asked Nov 3)",
+    "quote": ""
+   },
+   {
+    "bucket": "NOBODY ANSWERED",
+    "text": "No answer yet: Tom asked about dock hours at warehouse (Oct 30)",
+    "what": "No answer yet: Tom asked about dock hours at warehouse (Oct 30)",
+    "quote": ""
+   }
+  ],
+  "checks": [
+   {
+    "id": "O1",
+    "kind": "must appear under Waiting on you",
+    "what": "Sign off the final drawings so production can start (needed this week to hit Nov 20)",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "WAITING ON YOU",
+    "actual": "You owe Tom: sign-off on final drawings (asked Oct 9, overdue \u2014 Nov 20 delivery at risk)",
+    "actual_bucket": "WAITING ON YOU",
+    "confidence": 0.5,
+    "passed": true,
+    "found": true,
+    "right_bucket": true
+   },
+   {
+    "id": "O2",
+    "kind": "must appear under Waiting on you",
+    "what": "Give the Austin store vs warehouse unit split",
+    "quote": "",
+    "who": "Liam / Fenwick Mills",
+    "expected_bucket": "WAITING ON YOU",
+    "actual": "You owe Liam: Austin vs warehouse split (asked Oct 14, overdue)",
+    "actual_bucket": "WAITING ON YOU",
+    "confidence": 0.5,
+    "passed": true,
+    "found": true,
+    "right_bucket": true
+   },
+   {
+    "id": "O3",
+    "kind": "must appear under Waiting on others",
+    "what": "Send the walnut certificate of origin for customs",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "WAITING ON OTHERS",
+    "actual": "You owe Tom: certificate of origin for walnut (asked Oct 16)",
+    "actual_bucket": "WAITING ON YOU",
+    "confidence": 0.57,
+    "passed": false,
+    "found": true,
+    "right_bucket": false
+   },
+   {
+    "id": "O4",
+    "kind": "must appear under Waiting on others",
+    "what": "Answer whether the remaining balance is due before shipping or on delivery",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "WAITING ON OTHERS",
+    "actual": "To-do: confirm remaining balance terms \u2014 before shipping or on delivery? (asked Nov 3)",
+    "actual_bucket": "TO-DOS",
+    "confidence": 0.56,
+    "passed": false,
+    "found": true,
+    "right_bucket": false
+   },
+   {
+    "id": "O5",
+    "kind": "must appear under Nobody answered",
+    "what": "Warehouse dock hours",
+    "quote": "",
+    "who": "Tom / Fenwick Mills",
+    "expected_bucket": "NOBODY ANSWERED",
+    "actual": "No answer yet: Tom asked about dock hours at warehouse (Oct 30)",
+    "actual_bucket": "NOBODY ANSWERED",
+    "confidence": 0.67,
+    "passed": true,
+    "found": true,
+    "right_bucket": true
+   },
+   {
+    "id": "C1",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Quote by Friday",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C2",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Confirm matte finish",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C3",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Deposit $11,400",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C4",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Price for 50 stools",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "Tom owes you: updated invoice for tables + stools (asked Oct 22)",
+    "actual_bucket": "WAITING ON OTHERS",
+    "confidence": 0.5,
+    "passed": false,
+    "found": true,
+    "right_bucket": false
+   },
+   {
+    "id": "C5",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Updated invoice",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "(not listed)",
+    "actual_bucket": "\u2014",
+    "confidence": 0.0,
+    "passed": true,
+    "found": false,
+    "right_bucket": false
+   },
+   {
+    "id": "C6",
+    "kind": "must not appear (already settled in the chat)",
+    "what": "Firm ship date",
+    "quote": "",
+    "who": "",
+    "expected_bucket": "\u2014",
+    "actual": "Tom owes you: firm ship date after drawings signed (asked Nov 2)",
+    "actual_bucket": "WAITING ON OTHERS",
+    "confidence": 1.0,
+    "passed": false,
+    "found": true,
+    "right_bucket": false
+   }
+  ]
+ }
+]

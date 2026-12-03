@@ -23,6 +23,7 @@ class Passage:
     article: str     # article title
     text: str
     context: str = ""  # extra words used only for search (e.g. the message being replied to), never quoted
+    tenant: str = "lumaroo"  # which customer owns this passage; search never crosses tenants
 
 
 def _stem(w: str) -> str:
@@ -65,10 +66,14 @@ class HelpCenterIndex:
         # title words count 3x so "SSO" finds the SSO article before one that only mentions SSO
         self._bm25 = BM25Okapi([tokenize(p.article) * 3 + tokenize(p.text) + tokenize(p.context) for p in self.passages])
 
-    def search(self, query: str, k: int = 4) -> list[tuple[Passage, float]]:
+    def _allowed(self, ranking: list[int], tenant: str | None) -> list[int]:
+        # tenant filter is applied to the candidate list before top-k, so another tenant's passage can never be returned
+        return ranking if tenant is None else [i for i in ranking if self.passages[i].tenant == tenant]
+
+    def search(self, query: str, k: int = 4, tenant: str | None = None) -> list[tuple[Passage, float]]:
         scores = self._bm25.get_scores(tokenize(query))
-        ranked = sorted(zip(self.passages, scores), key=lambda x: x[1], reverse=True)
-        return [(p, float(s)) for p, s in ranked[:k] if s > 0]
+        order = self._allowed(sorted(range(len(scores)), key=lambda i: scores[i], reverse=True), tenant)
+        return [(self.passages[i], float(scores[i])) for i in order[:k] if scores[i] > 0]
 
     def rank_bm25(self, query: str) -> list[int]:
         scores = self._bm25.get_scores(tokenize(query))
@@ -110,8 +115,8 @@ class HybridIndex(HelpCenterIndex):
                 fused[i] = fused.get(i, 0.0) + 1.0 / (RRF_K + r + 1)
         return sorted(fused, key=fused.get, reverse=True)
 
-    def search(self, query: str, k: int = 4, mode: str | None = None) -> list[tuple[Passage, float]]:
-        return [(self.passages[i], 0.0) for i in self.ranked(query, mode)[:k]]
+    def search(self, query: str, k: int = 4, mode: str | None = None, tenant: str | None = None) -> list[tuple[Passage, float]]:
+        return [(self.passages[i], 0.0) for i in self._allowed(self.ranked(query, mode), tenant)[:k]]
 
 
 _CHAT_LINE = re.compile(r"^\[(?P<ts>[^\]]+)\] (?P<who>[^:]+): (?P<text>.*)$")

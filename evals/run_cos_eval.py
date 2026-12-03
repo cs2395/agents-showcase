@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from support_agent.cos import run_parallel, run_single  # noqa: E402
+from support_agent.cos_graph import run_graph  # noqa: E402
 
 DATA = ROOT / "data/ceo_chat"
 GOLD = json.loads((DATA / "gold-open-items.json").read_text())
@@ -33,14 +34,17 @@ def score(items) -> dict:
 
 
 async def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--runs", type=int, default=3); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--runs", type=int, default=3)
+    ap.add_argument("--modes", default="parallel,single", help="any of parallel,single,graph"); a = ap.parse_args()
+    fns = {"parallel": run_parallel, "single": run_single, "graph": run_graph}
     rows = []
-    for mode, fn in (("parallel", run_parallel), ("single", run_single)):
+    for mode in a.modes.split(","):
+        fn = fns[mode]
         for n in range(a.runs):
             r = await fn(CHATS)
             row = {"mode": mode, "run": n + 1, **score(r["items"]), **{k: v for k, v in r.items() if k != "items"}}
             print(json.dumps(row), flush=True); rows.append(row)
-    out = ROOT / "evals/results/cos-parallel-vs-single.json"; out.write_text(json.dumps(rows, indent=1))
+    out = ROOT / ("evals/results/cos-parallel-vs-single.json" if a.modes == "parallel,single" else f"evals/results/cos-{a.modes.replace(',', '-')}.json"); out.write_text(json.dumps(rows, indent=1))
 
 
 if __name__ == "__main__":

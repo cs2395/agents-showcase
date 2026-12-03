@@ -1,0 +1,30 @@
+{
+ "qa": [
+  {
+   "q": "What is Tom (Fenwick Mills) still waiting on from us?",
+   "a": "{\"question\": \"What is Tom (Fenwick Mills) still waiting on from us?\", \"answer\": \"Tom (Fenwick Mills) is still waiting on Priya's sign-off on the final drawings (msg#8, msg#9, msg#20).\", \"sources\": [\"msg#21\", \"msg#20\", \"msg#9\", \"msg#8\", \"msg#13\", \"msg#22\"]}"
+  },
+  {
+   "q": "What are we still waiting on from Tom (Fenwick Mills), including any money owed?",
+   "a": "{\"question\": \"What are we still waiting on from Tom (Fenwick Mills), including any money owed?\", \"answer\": \"We are still waiting on Tom to sign off on the drawings (msg#9, msg#20) and for him to send the certificate of origin (msg#21). No money is owed to Tom; his latest invoice is for $42,250 (msg#18).\", \"sources\": [\"msg#18\", \"msg#20\", \"msg#9\", \"msg#19\", \"msg#21\", \"msg#13\"]}"
+  },
+  {
+   "q": "What did Tom (Fenwick Mills) say most recently about the order and timing?",
+   "a": "{\"question\": \"What did Tom (Fenwick Mills) say most recently about the order and timing?\", \"answer\": \"Tom (Fenwick Mills) most recently said that the timeline is 15 business days after sign-off (msg#24), and he warned that if the drawings are not signed that week, they will miss the November 20 deadline (msg#20).\", \"sources\": [\"msg#20\", \"msg#24\", \"msg#9\", \"msg#2\", \"msg#3\", \"msg#17\"]}"
+  }
+ ],
+ "brief": "**Call Prep: Tom (Fenwick Mills) \u2013 Order Status**\n\n1) **Where things stand:** Tom is waiting on Priya\u2019s sign-off on final drawings (msg#8, msg#9, msg#20). He warned that if not signed this week, we\u2019ll miss the November 20 deadline (msg#20).\n\n2) **They owe us:** Tom still needs to sign off on the drawings (msg#9, msg#20) and send the certificate of origin (msg#21). No money is owed to us; his latest invoice is $42,250 (msg#18).\n\n3) **We owe them:** Priya\u2019s sign-off on the final drawings (msg#8, msg#9, msg#20).\n\n4) **Talking points:** (1) Confirm Priya\u2019s sign-off timeline to keep the 15-business-day clock (msg#24). (2) Remind Tom to send the certificate of origin. (3) Reiterate the November 20 deadline risk if sign-off slips.\n\n5) **Questions to ask:** (1) Can you confirm the 15-business-day timeline starts the day we sign? (2) When can we expect the certificate of origin?",
+ "seconds": 6.1,
+ "cos_usage": {
+  "calls": 6,
+  "input_tokens": 2246,
+  "output_tokens": 237,
+  "cost": 0.000254785
+ },
+ "meeting_prep_usage": {
+  "calls": 1,
+  "input_tokens": 520,
+  "output_tokens": 255,
+  "cost": 7.0375e-05
+ }
+}

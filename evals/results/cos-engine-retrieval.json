@@ -1,0 +1,472 @@
+{
+ "bm25": {
+  "recall_at_3": "5/5",
+  "mrr": 0.67,
+  "rows": [
+   {
+    "q": "What is the stool price we agreed?",
+    "gold": [
+     15
+    ],
+    "top3": [
+     15,
+     14,
+     17
+    ],
+    "rank": 1
+   },
+   {
+    "q": "When will it ship?",
+    "gold": [
+     24
+    ],
+    "top3": [
+     25,
+     23,
+     24
+    ],
+    "rank": 3
+   },
+   {
+    "q": "How much deposit did we pay and when?",
+    "gold": [
+     6
+    ],
+    "top3": [
+     7,
+     6,
+     8
+    ],
+    "rank": 2
+   },
+   {
+    "q": "What finish did we confirm?",
+    "gold": [
+     5
+    ],
+    "top3": [
+     5,
+     6,
+     4
+    ],
+    "rank": 1
+   },
+   {
+    "q": "What's the total on the latest invoice?",
+    "gold": [
+     18
+    ],
+    "top3": [
+     17,
+     18,
+     3
+    ],
+    "rank": 2
+   }
+  ]
+ },
+ "vector": {
+  "recall_at_3": "5/5",
+  "mrr": 0.73,
+  "rows": [
+   {
+    "q": "What is the stool price we agreed?",
+    "gold": [
+     15
+    ],
+    "top3": [
+     15,
+     16,
+     14
+    ],
+    "rank": 1
+   },
+   {
+    "q": "When will it ship?",
+    "gold": [
+     24
+    ],
+    "top3": [
+     25,
+     23,
+     24
+    ],
+    "rank": 3
+   },
+   {
+    "q": "How much deposit did we pay and when?",
+    "gold": [
+     6
+    ],
+    "top3": [
+     7,
+     3,
+     6
+    ],
+    "rank": 3
+   },
+   {
+    "q": "What finish did we confirm?",
+    "gold": [
+     5
+    ],
+    "top3": [
+     5,
+     4,
+     8
+    ],
+    "rank": 1
+   },
+   {
+    "q": "What's the total on the latest invoice?",
+    "gold": [
+     18
+    ],
+    "top3": [
+     18,
+     19,
+     17
+    ],
+    "rank": 1
+   }
+  ]
+ },
+ "hybrid": {
+  "recall_at_3": "5/5",
+  "mrr": 0.77,
+  "rows": [
+   {
+    "q": "What is the stool price we agreed?",
+    "gold": [
+     15
+    ],
+    "top3": [
+     15,
+     14,
+     16
+    ],
+    "rank": 1
+   },
+   {
+    "q": "When will it ship?",
+    "gold": [
+     24
+    ],
+    "top3": [
+     25,
+     23,
+     24
+    ],
+    "rank": 3
+   },
+   {
+    "q": "How much deposit did we pay and when?",
+    "gold": [
+     6
+    ],
+    "top3": [
+     7,
+     6,
+     3
+    ],
+    "rank": 2
+   },
+   {
+    "q": "What finish did we confirm?",
+    "gold": [
+     5
+    ],
+    "top3": [
+     5,
+     4,
+     6
+    ],
+    "rank": 1
+   },
+   {
+    "q": "What's the total on the latest invoice?",
+    "gold": [
+     18
+    ],
+    "top3": [
+     18,
+     17,
+     19
+    ],
+    "rank": 1
+   }
+  ]
+ },
+ "hybrid+rerank": {
+  "recall_at_3": "5/5 / 5/5 / 5/5",
+  "mrr": "1.0 / 1.0 / 1.0",
+  "rows": [
+   {
+    "q": "What is the stool price we agreed?",
+    "gold": [
+     15
+    ],
+    "top3": [
+     15,
+     16,
+     17
+    ],
+    "rank": 1
+   },
+   {
+    "q": "When will it ship?",
+    "gold": [
+     24
+    ],
+    "top3": [
+     24,
+     20,
+     25
+    ],
+    "rank": 1
+   },
+   {
+    "q": "How much deposit did we pay and when?",
+    "gold": [
+     6
+    ],
+    "top3": [
+     6,
+     7,
+     3
+    ],
+    "rank": 1
+   },
+   {
+    "q": "What finish did we confirm?",
+    "gold": [
+     5
+    ],
+    "top3": [
+     5,
+     4,
+     6
+    ],
+    "rank": 1
+   },
+   {
+    "q": "What's the total on the latest invoice?",
+    "gold": [
+     18
+    ],
+    "top3": [
+     18,
+     3,
+     15
+    ],
+    "rank": 1
+   }
+  ],
+  "all_runs": [
+   {
+    "recall_at_3": "5/5",
+    "mrr": 1.0,
+    "rows": [
+     {
+      "q": "What is the stool price we agreed?",
+      "gold": [
+       15
+      ],
+      "top3": [
+       15,
+       16,
+       17
+      ],
+      "rank": 1
+     },
+     {
+      "q": "When will it ship?",
+      "gold": [
+       24
+      ],
+      "top3": [
+       24,
+       20,
+       25
+      ],
+      "rank": 1
+     },
+     {
+      "q": "How much deposit did we pay and when?",
+      "gold": [
+       6
+      ],
+      "top3": [
+       6,
+       7,
+       3
+      ],
+      "rank": 1
+     },
+     {
+      "q": "What finish did we confirm?",
+      "gold": [
+       5
+      ],
+      "top3": [
+       5,
+       4,
+       6
+      ],
+      "rank": 1
+     },
+     {
+      "q": "What's the total on the latest invoice?",
+      "gold": [
+       18
+      ],
+      "top3": [
+       18,
+       3,
+       15
+      ],
+      "rank": 1
+     }
+    ]
+   },
+   {
+    "recall_at_3": "5/5",
+    "mrr": 1.0,
+    "rows": [
+     {
+      "q": "What is the stool price we agreed?",
+      "gold": [
+       15
+      ],
+      "top3": [
+       15,
+       16,
+       17
+      ],
+      "rank": 1
+     },
+     {
+      "q": "When will it ship?",
+      "gold": [
+       24
+      ],
+      "top3": [
+       24,
+       20,
+       1
+      ],
+      "rank": 1
+     },
+     {
+      "q": "How much deposit did we pay and when?",
+      "gold": [
+       6
+      ],
+      "top3": [
+       6,
+       7,
+       3
+      ],
+      "rank": 1
+     },
+     {
+      "q": "What finish did we confirm?",
+      "gold": [
+       5
+      ],
+      "top3": [
+       5,
+       4,
+       6
+      ],
+      "rank": 1
+     },
+     {
+      "q": "What's the total on the latest invoice?",
+      "gold": [
+       18
+      ],
+      "top3": [
+       18,
+       3,
+       15
+      ],
+      "rank": 1
+     }
+    ]
+   },
+   {
+    "recall_at_3": "5/5",
+    "mrr": 1.0,
+    "rows": [
+     {
+      "q": "What is the stool price we agreed?",
+      "gold": [
+       15
+      ],
+      "top3": [
+       15,
+       16,
+       17
+      ],
+      "rank": 1
+     },
+     {
+      "q": "When will it ship?",
+      "gold": [
+       24
+      ],
+      "top3": [
+       24,
+       20,
+       1
+      ],
+      "rank": 1
+     },
+     {
+      "q": "How much deposit did we pay and when?",
+      "gold": [
+       6
+      ],
+      "top3": [
+       6,
+       7,
+       3
+      ],
+      "rank": 1
+     },
+     {
+      "q": "What finish did we confirm?",
+      "gold": [
+       5
+      ],
+      "top3": [
+       5,
+       4,
+       6
+      ],
+      "rank": 1
+     },
+     {
+      "q": "What's the total on the latest invoice?",
+      "gold": [
+       18
+      ],
+      "top3": [
+       18,
+       3,
+       15
+      ],
+      "rank": 1
+     }
+    ]
+   }
+  ]
+ },
+ "rerank_usage": {
+  "calls": 15,
+  "input_tokens": 6822,
+  "output_tokens": 465,
+  "cost": 0.000599017
+ }
+}
