@@ -17,16 +17,21 @@ Graph:
 from __future__ import annotations
 
 import asyncio
+import logging
 import operator
 import time
 from typing import Annotated, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
+from pydantic import ValidationError
 
 from .chat import Message, transcript
 from .retrieval import ChatIndex
+from .schemas import OpenLoopItem
 from .scoring import overlap
+
+logger = logging.getLogger(__name__)
 
 COMMON = """You are a Chief of Staff reading one WhatsApp group for the CEO. Today is {today}.
 "You" = the owner's side ONLY: {owner_side}. Everyone else is the other side ({other_side}).
@@ -62,6 +67,23 @@ Decide EVERY draft number. Return ONLY JSON:
 {{"decisions": [{{"n": 1, "keep": false, "why": "closed at msg#130"}}, ...], "add": [{{"bucket": "...", "who": "...", "what": "...", "quote": "<=12 words", "source_msg": <n>}}]}}"""
 
 
+def _validated_items(items, bucket: str | None = None) -> list[dict]:
+    valid: list[dict] = []
+    dropped = 0
+    for item in items:
+        if not isinstance(item, dict):
+            dropped += 1
+            continue
+        data = {**item, "bucket": bucket} if bucket is not None else item
+        try:
+            valid.append(OpenLoopItem.model_validate(data).model_dump())
+        except ValidationError:
+            dropped += 1
+    if dropped:
+        logger.warning("Dropped %d invalid open-loop items", dropped)
+    return valid
+
+
 class OpenLoopsState(TypedDict, total=False):
     candidates: Annotated[list[dict], operator.add]   # fan-in from the 3 readers
     checked: Annotated[list[dict], operator.add]      # fan-in from the closure checks
@@ -78,7 +100,7 @@ def build_graph(msgs: list[Message], index: ChatIndex, llm, owner_side: str, oth
         system = COMMON.format(today=today, owner_side=owner_side, other_side=other_side) + "\n" + READERS[task["bucket"]]
         out = await asyncio.to_thread(llm.json, system, chat, 3000)
         items = (out or {}).get("items", []) if isinstance(out, dict) else []
-        return {"candidates": [{**i, "bucket": task["bucket"]} for i in items if isinstance(i, dict) and i.get("what")]}
+        return {"candidates": _validated_items(items, task["bucket"])}
 
     def fan_out_check(state: OpenLoopsState) -> list[Send]:
         return [Send("check", c) for c in state.get("candidates", [])] or [Send("check", {"skip": True})]
@@ -117,7 +139,7 @@ def build_graph(msgs: list[Message], index: ChatIndex, llm, owner_side: str, oth
             return {"digest": draft}                 # editor failed: fall back to the checked draft
         keep_n = {d.get("n") for d in out.get("decisions", []) if isinstance(d, dict) and d.get("keep") is True}
         keep = [d for i, d in enumerate(draft, 1) if i in keep_n]
-        add = [a for a in out.get("add", []) if isinstance(a, dict) and a.get("what") and a.get("bucket")][:2]
+        add = _validated_items(out.get("add", []))[:2]
         final: list[dict] = []
         for it in keep + add:                         # de-duplicate again after the editor's additions
             if not any(k["bucket"] == it["bucket"] and overlap(k["what"], it["what"]) >= 0.6 for k in final):
@@ -149,6 +171,6 @@ async def run_open_loops(msgs, index, llm, owner_side, other_side, today) -> dic
 
 
 def as_scored_items(digest: list[dict]) -> list[dict]:
-    """Shape the digest for scoring.score()."""
+    """Validate and shape the digest for scoring.score()."""
     return [{"bucket": d["bucket"], "text": " ".join(filter(None, [d.get("who"), d["what"], d.get("quote")])),
-             "what": d["what"], "quote": d.get("quote", "")} for d in digest]
+             "what": d["what"], "quote": d.get("quote", "")} for d in _validated_items(digest)]
