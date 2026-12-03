@@ -8,7 +8,7 @@ A CEO runs the business across busy WhatsApp groups. Promises, questions and ask
 |---|---|
 | **CEO (owner)** | One short list of what's still open, and a fast way to reply |
 | **Customers / team in the groups** | Answers and follow-ups without chasing |
-| **Operator (FDE / IT)** | Runs it, sees cost and errors, fixes it fast |
+| **Operator (IT / ops)** | Runs it, sees cost and errors, fixes it fast |
 
 ## What it does
 | Step | How |

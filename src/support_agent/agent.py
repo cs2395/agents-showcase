@@ -69,7 +69,9 @@ def build_agent(model: str = DEFAULT_MODEL, name: str = "Support agent", instruc
         tools=[search_help_center, submit_answer],
         tool_use_behavior=StopAtTools(stop_at_tool_names=["submit_answer"]),
         model=OpenAIChatCompletionsModel(model=model, openai_client=client),
-        model_settings=ModelSettings(temperature=0, include_usage=True, tool_choice="required"),
+        model_settings=ModelSettings(temperature=0, include_usage=True,
+                                     # some models (e.g. Claude Sonnet 5.5) reject forced tool use; set to "auto" for them
+                                     tool_choice=os.getenv("SUPPORT_AGENT_TOOL_CHOICE", "required")),
         reset_tool_choice=False,
     )
 

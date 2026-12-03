@@ -21,12 +21,12 @@ Same code as the private build that runs on a real customer's WhatsApp group. **
 | `open_loops_graph.py` | **LangGraph StateGraph**: 3 specialist readers in parallel (`Send` fan-out) → gather barrier → 1 closure check per item in parallel (RAG over later messages) → dedupe → editor (critic) agent |
 | `a2a_link.py` | **A2A**: CoS "Ask the chat" served with an Agent Card; the Hermes Meeting Prep agent calls it over JSON-RPC to write a cited pre-meeting brief |
 | `scoring.py` | Same 14-check answer-key scorer as the earlier CoS evals |
-| `schemas.py` | **Guardrails (AIE-1)**: Pydantic `AskAnswer` / `OpenLoopItem`; answers must cite a retrieved `msg#N` (1 retry, else "Not in the chat") |
-| `plain_loop.py` | **Hand-written agent loop (AIE-7)**: raw chat-completions + tools, stop on submit or 4 steps, no framework |
-| `mcp_server.py` | **MCP server (AIE-9)**: `ask_the_chat` + cached `list_open_loops`; tenant must match `COS_TENANT` |
-| `docs/when-not-rag.md` | **When RAG is the wrong tool (AIE-6)** decision note |
-| `llm.py` | **Resilience (AIFDE-8)**: retries 429 / 5xx / timeouts with exponential backoff (1s, 2s, 4s), never other errors; each retry logged as an `llm_retry` trace event |
-| `docs/handover/` | **FDE handover package (AIFDE-15, 18)**: solution brief (PRD), limitations, runbook, 5-min demo script, rollout + pricing proposal |
+| `schemas.py` | **Guardrails**: Pydantic `AskAnswer` / `OpenLoopItem`; answers must cite a retrieved `msg#N` (1 retry, else "Not in the chat") |
+| `plain_loop.py` | **Hand-written agent loop**: raw chat-completions + tools, stop on submit or 4 steps, no framework |
+| `mcp_server.py` | **MCP server**: `ask_the_chat` + cached `list_open_loops`; tenant must match `COS_TENANT` |
+| `docs/when-not-rag.md` | **When RAG is the wrong tool** decision note |
+| `llm.py` | **Resilience**: retries 429 / 5xx / timeouts with exponential backoff (1s, 2s, 4s), never other errors; each retry logged as an `llm_retry` trace event |
+| `docs/handover/` | **Handover package**: solution brief (PRD), limitations, runbook, 5-min demo script, rollout + pricing proposal |
 
 ## Results
 
@@ -63,5 +63,5 @@ python3 evals/cos_engine/demo_a2a_meeting_prep.py --person "Tom (Fenwick Mills)"
 
 ## Built by a parallel agent team (2026-12-03)
 
-AIE-1, AIE-7 and AIE-9 were coded in parallel by 3 Hermes builder bots (Kimi K3.1 Pro, $0.31 total), after a 5-model bake-off picked the model, then integrated and verified by hand.
+The guardrails, hand-written loop and MCP server were coded in parallel by 3 Hermes builder bots (Kimi K3.1 Pro, $0.31 total), after a 5-model bake-off picked the model, then integrated and verified by hand.
 On the real customer chat (private): open loops with guardrails **12/14 checks** (was 10/14); cited-message hit rate **plain loop 16/20 vs one-shot 11/20** (68 vs 27 calls).

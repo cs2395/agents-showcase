@@ -1,6 +1,6 @@
-# FDE handover package: WhatsApp Chief of Staff (CoS)
+# Handover package: WhatsApp Chief of Staff (CoS)
 
-What a client team needs to run, trust and fix the CoS without the builder (AIFDE-15, AIFDE-18).
+What a client team needs to run, trust and fix the CoS without the builder.
 
 | Doc | Answers |
 |---|---|

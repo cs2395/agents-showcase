@@ -1,4 +1,4 @@
-# AIE-6 Decision Note: When RAG Is the Wrong Tool
+# Decision Note: When RAG Is the Wrong Tool
 
 ## 1) Decision rule (full context vs. RAG)
 
