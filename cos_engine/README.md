@@ -25,6 +25,8 @@ Same code as the private build that runs on a real customer's WhatsApp group. **
 | `plain_loop.py` | **Hand-written agent loop (AIE-7)**: raw chat-completions + tools, stop on submit or 4 steps, no framework |
 | `mcp_server.py` | **MCP server (AIE-9)**: `ask_the_chat` + cached `list_open_loops`; tenant must match `COS_TENANT` |
 | `docs/when-not-rag.md` | **When RAG is the wrong tool (AIE-6)** decision note |
+| `llm.py` | **Resilience (AIFDE-8)**: retries 429 / 5xx / timeouts with exponential backoff (1s, 2s, 4s), never other errors; each retry logged as an `llm_retry` trace event |
+| `docs/handover/` | **FDE handover package (AIFDE-15, 18)**: solution brief (PRD), limitations, runbook, 5-min demo script, rollout + pricing proposal |
 
 ## Results
 
