@@ -1,6 +1,6 @@
 # Agents Showcase (made-up data)
 
-Interview showcase for the Chief of Staff (CoS) and Exec Tools agents. **All data here is invented**: a fictional scheduling company "Lumaroo" (help docs = the customer's knowledge base) and a fictional CEO's WhatsApp group with a supplier. No client data, no keys.
+Chief of Staff (CoS) and Exec Tools agents: RAG, parallel multi-agent orchestration, evals and MCP. **All data here is invented**: a fictional scheduling company "Lumaroo" (help docs = the customer's knowledge base) and a fictional CEO's WhatsApp group with a supplier. No client data, no keys.
 
 | Skill | What is here | Status |
 |---|---|---|
