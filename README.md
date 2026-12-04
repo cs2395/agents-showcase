@@ -46,6 +46,28 @@ See also: [docs/when-not-rag.md](docs/when-not-rag.md) for when this repo uses r
 
 Remaining fails: T18 sometimes runs out of turns; T11 occasionally misquotes. The 2 steady "fails" (T06 lost 2FA as only admin, T09 reissue a past invoice) escalated to a human. The docs say support must act in both cases, so escalation is arguably right and the answer key may be too strict. Kept as fails until reviewed by hand.
 
+## Results: which model runs the support agent best?
+
+**What this shows:** the same docs support agent answered the same 20 customer tickets, 3 runs per model. For each model:
+- **Resolve rate**: share of the 20 tickets answered correctly with a valid citation (3-run average, with the lowest and highest run).
+- **Estimated cost per 1,000 tickets**: OpenRouter list price x tokens actually used (estimate, 2026-12-03).
+- **Time**: average seconds to answer all 20 tickets.
+
+Only the model changes; the code, prompt, help-center docs and answer key stay the same.
+
+| Model | Resolve rate (3-run avg, range) | Est. cost per 1,000 tickets | Avg time for 20 tickets |
+|---|---|---|---|
+| Claude Haiku 5.5 | **85%** (80 to 90%) | $0.65 | 13 s |
+| GPT-5.6 Luna | 80% (80 to 80%) | $0.69 | 22 s |
+| Claude Sonnet 5.5 | 73% (70 to 75%) | $11.95 | 18 s |
+| GPT-5.6 Terra | 72% (65 to 75%) | $5.54 | 15 s |
+| DeepSeek V4 Flash | 60% (1 run here; 82% avg in v3 above) | $0.32 | 38 s |
+
+- **Pick:** Haiku 5.5 resolves the most tickets at about 1/18 of Sonnet's cost. The larger models were not better here: they escalated or paraphrased more often, which the strict quote check fails.
+- **Sonnet needs `SUPPORT_AGENT_TOOL_CHOICE=auto`:** it rejects forced tool use. Its first run with forced tools resolved 8/20 and is excluded.
+- **`SUPPORT_AGENT_MAX_TOKENS=1500`** was set for Sonnet and Terra: OpenRouter reserves credit per request from the token cap, so an uncapped request can fail on a low daily limit.
+- Raw numbers: `evals/results/model-benchmark-2026-12-03.json`.
+
 ## Results: retrieval only (is the right article in the top 3?)
 
 Search alone, no answer generation. `evals/run_retrieval_eval.py`, results in `evals/results/retrieval-eval.json`.
