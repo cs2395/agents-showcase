@@ -71,7 +71,9 @@ def build_agent(model: str = DEFAULT_MODEL, name: str = "Support agent", instruc
         model=OpenAIChatCompletionsModel(model=model, openai_client=client),
         model_settings=ModelSettings(temperature=0, include_usage=True,
                                      # some models (e.g. Claude Sonnet 5.5) reject forced tool use; set to "auto" for them
-                                     tool_choice=os.getenv("SUPPORT_AGENT_TOOL_CHOICE", "required")),
+                                     tool_choice=os.getenv("SUPPORT_AGENT_TOOL_CHOICE", "required"),
+                                     # caps each reply; OpenRouter reserves credit per request from this value
+                                     max_tokens=int(os.getenv("SUPPORT_AGENT_MAX_TOKENS", "0")) or None),
         reset_tool_choice=False,
     )
 

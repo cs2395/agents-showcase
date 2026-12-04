@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-03",
+ "tickets": 20,
+ "settings": "temperature 0; Sonnet tool_choice=auto; Sonnet+Terra max_tokens 1500",
+ "price_source": "OpenRouter list price per 1M tokens on 2026-12-03",
+ "models": [
+  {
+   "model": "anthropic/claude-haiku-5.5",
+   "runs": 3,
+   "mean_rate": 0.85,
+   "min_rate": 0.8,
+   "max_rate": 0.9,
+   "cost_per_20": 0.013,
+   "cost_per_1000": 0.65,
+   "avg_seconds": 13.2,
+   "runs_detail": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "tickets": 20,
+     "passed": 18,
+     "resolution_rate": 0.9,
+     "wall_seconds": 13.4,
+     "input_tokens": 92900,
+     "output_tokens": 7865
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "tickets": 20,
+     "passed": 17,
+     "resolution_rate": 0.85,
+     "wall_seconds": 12.8,
+     "input_tokens": 89038,
+     "output_tokens": 7361
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "tickets": 20,
+     "passed": 16,
+     "resolution_rate": 0.8,
+     "wall_seconds": 13.5,
+     "input_tokens": 94754,
+     "output_tokens": 7561
+    }
+   ]
+  },
+  {
+   "model": "openai/gpt-5.6-luna",
+   "runs": 3,
+   "mean_rate": 0.8,
+   "min_rate": 0.8,
+   "max_rate": 0.8,
+   "cost_per_20": 0.0137,
+   "cost_per_1000": 0.69,
+   "avg_seconds": 22.0,
+   "runs_detail": [
+    {
+     "model": "openai/gpt-5.6-luna",
+     "tickets": 20,
+     "passed": 16,
+     "resolution_rate": 0.8,
+     "wall_seconds": 22.5,
+     "input_tokens": 31208,
+     "output_tokens": 6513
+    },
+    {
+     "model": "openai/gpt-5.6-luna",
+     "tickets": 20,
+     "passed": 16,
+     "resolution_rate": 0.8,
+     "wall_seconds": 20.0,
+     "input_tokens": 29115,
+     "output_tokens": 6067
+    },
+    {
+     "model": "openai/gpt-5.6-luna",
+     "tickets": 20,
+     "passed": 16,
+     "resolution_rate": 0.8,
+     "wall_seconds": 23.4,
+     "input_tokens": 30031,
+     "output_tokens": 6688
+    }
+   ]
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "runs": 3,
+   "mean_rate": 0.733,
+   "min_rate": 0.7,
+   "max_rate": 0.75,
+   "cost_per_20": 0.2389,
+   "cost_per_1000": 11.95,
+   "avg_seconds": 17.6,
+   "runs_detail": [
+    {
+     "model": "anthropic/claude-sonnet-5.5",
+     "tickets": 20,
+     "passed": 15,
+     "resolution_rate": 0.75,
+     "wall_seconds": 18.2,
+     "input_tokens": 75361,
+     "output_tokens": 8921
+    },
+    {
+     "model": "anthropic/claude-sonnet-5.5",
+     "tickets": 20,
+     "passed": 14,
+     "resolution_rate": 0.7,
+     "wall_seconds": 17.1,
+     "input_tokens": 76262,
+     "output_tokens": 8923
+    },
+    {
+     "model": "anthropic/claude-sonnet-5.5",
+     "tickets": 20,
+     "passed": 15,
+     "resolution_rate": 0.75,
+     "wall_seconds": 17.5,
+     "input_tokens": 74451,
+     "output_tokens": 8620
+    }
+   ]
+  },
+  {
+   "model": "openai/gpt-5.6-terra",
+   "runs": 3,
+   "mean_rate": 0.717,
+   "min_rate": 0.65,
+   "max_rate": 0.75,
+   "cost_per_20": 0.1107,
+   "cost_per_1000": 5.54,
+   "avg_seconds": 15.0,
+   "runs_detail": [
+    {
+     "model": "openai/gpt-5.6-terra",
+     "tickets": 20,
+     "passed": 15,
+     "resolution_rate": 0.75,
+     "wall_seconds": 13.9,
+     "input_tokens": 27324,
+     "output_tokens": 4561
+    },
+    {
+     "model": "openai/gpt-5.6-terra",
+     "tickets": 20,
+     "passed": 13,
+     "resolution_rate": 0.65,
+     "wall_seconds": 16.9,
+     "input_tokens": 29586,
+     "output_tokens": 4397
+    },
+    {
+     "model": "openai/gpt-5.6-terra",
+     "tickets": 20,
+     "passed": 15,
+     "resolution_rate": 0.75,
+     "wall_seconds": 14.2,
+     "input_tokens": 30142,
+     "output_tokens": 4217
+    }
+   ]
+  },
+  {
+   "model": "deepseek/deepseek-v4-flash",
+   "runs": 1,
+   "mean_rate": 0.6,
+   "min_rate": 0.6,
+   "max_rate": 0.6,
+   "cost_per_20": 0.0064,
+   "cost_per_1000": 0.32,
+   "avg_seconds": 37.9,
+   "runs_detail": [
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "tickets": 20,
+     "passed": 12,
+     "resolution_rate": 0.6,
+     "wall_seconds": 37.9,
+     "input_tokens": 62702,
+     "output_tokens": 4421
+    }
+   ]
+  }
+ ]
+}
