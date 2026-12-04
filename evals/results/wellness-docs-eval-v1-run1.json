@@ -1,0 +1,586 @@
+{
+ "summary": {
+  "model": "anthropic/claude-haiku-5.5",
+  "tickets": 20,
+  "passed": 16,
+  "resolution_rate": 0.8,
+  "wall_seconds": 13.2,
+  "input_tokens": 85741,
+  "output_tokens": 7781
+ },
+ "results": [
+  {
+   "id": "W01",
+   "seconds": 3.7,
+   "usage": {
+    "input_tokens": 5664,
+    "output_tokens": 435,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi! Orders placed before 1 PM Pacific on a business day ship the same day. Since your order at 3pm is after that cutoff, it will ship the next business day. Standard ground shipping within the US takes 3 to 5 business days after it ships, so with normal shipping your Yuzu Calm case should reach Denver roughly 4 to 6 business days from today. Delivery times are estimates and not a guaranteed date.",
+    "citations": [
+     {
+      "passage_id": "orders-shipping-times#1",
+      "quote": "Orders placed before 1 PM Pacific on a business day ship the same day; later orders ship the next business day."
+     },
+     {
+      "passage_id": "orders-shipping-times#2",
+      "quote": "Standard ground shipping within the US takes 3 to 5 business days"
+     }
+    ],
+    "category": "orders",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W02",
+   "seconds": 2.7,
+   "usage": {
+    "input_tokens": 3885,
+    "output_tokens": 342,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi! Ginger Focus has 80 mg of caffeine per can, which comes from green tea. Yes, Berry Restore is caffeine-free.",
+    "citations": [
+     {
+      "passage_id": "products-ingredients-specs#3",
+      "quote": "Ginger Focus and Citrus Rise contain 80 mg of caffeine per can from green tea"
+     },
+     {
+      "passage_id": "products-ingredients-specs#3",
+      "quote": "Yuzu Calm and Berry Restore are caffeine-free."
+     }
+    ],
+    "category": "products",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W03",
+   "seconds": 4.3,
+   "usage": {
+    "input_tokens": 5541,
+    "output_tokens": 524,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Thanks for reaching out! For a brand-new custom sleep drink formula, the minimum order is 5,000 units per flavor or SKU. Development takes 10 to 12 weeks from signed brief to first production run, including 2 rounds of samples. There is also a one-time R&D fee of $2,500, which is credited against your first production order. Since a custom formula is a bespoke request, a teammate will follow up with you to discuss the details.",
+    "citations": [
+     {
+      "passage_id": "custom-formulas#2",
+      "quote": "The minimum order for a new custom formula is 5,000 units per flavor or SKU."
+     },
+     {
+      "passage_id": "custom-formulas#3",
+      "quote": "Development takes 10 to 12 weeks from signed brief to first production run"
+     },
+     {
+      "passage_id": "custom-formulas#4",
+      "quote": "There is a one-time R&D fee of $2,500, credited against your first production order."
+     }
+    ],
+    "category": "custom_formulas",
+    "escalate": true,
+    "escalate_reason": "Customer wants a new custom formula for their studio chain; a teammate should follow up on the bespoke project details."
+   },
+   "pass": false,
+   "problems": [
+    "escalate=True, expected False"
+   ]
+  },
+  {
+   "id": "W04",
+   "seconds": 2.8,
+   "usage": {
+    "input_tokens": 3441,
+    "output_tokens": 395,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Thanks for reaching out! For logo and label artwork, please send a vector file in AI, EPS or PDF format, with fonts outlined, CMYK or Pantone colors, and 1/8 inch bleed. We'll send a digital label proof within 3 business days of receiving your artwork, and 2 rounds of revisions are included. Private label is available on any Brightroot product with a minimum of 2,500 units.",
+    "citations": [
+     {
+      "passage_id": "private-label-branding#3",
+      "quote": "Send label artwork as a vector file (AI, EPS or PDF) with fonts outlined"
+     },
+     {
+      "passage_id": "private-label-branding#5",
+      "quote": "We send a digital label proof within 3 business days of receiving artwork"
+     },
+     {
+      "passage_id": "private-label-branding#2",
+      "quote": "minimum of 2,500 units"
+     }
+    ],
+    "category": "products",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W05",
+   "seconds": 3.7,
+   "usage": {
+    "input_tokens": 3793,
+    "output_tokens": 544,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Good news: we can adjust one of our existing base formulas for you, and sweetness and caffeine level are both adjustable changes. Caffeine can be set anywhere from 0 to 150 mg per serving. For an adjusted base formula, the minimum order is 2,500 units, with a lead time of 6 to 8 weeks. To start, send your change request through the custom formula brief form, and our formulation team replies within 3 business days. Pricing is not included in the help center, so a teammate will follow up on that if needed.",
+    "citations": [
+     {
+      "passage_id": "custom-formula-changes#1",
+      "quote": "sweetness, caffeine level, flavor or added vitamins"
+     },
+     {
+      "passage_id": "custom-formula-changes#3",
+      "quote": "Caffeine can be set anywhere from 0 to 150 mg per serving"
+     },
+     {
+      "passage_id": "custom-formula-changes#2",
+      "quote": "The minimum order for an adjusted base formula is 2,500 units"
+     },
+     {
+      "passage_id": "custom-formula-changes#5",
+      "quote": "Send change requests through the custom formula brief form"
+     }
+    ],
+    "category": "custom_formulas",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W06",
+   "seconds": 2.4,
+   "usage": {
+    "input_tokens": 3468,
+    "output_tokens": 349,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Yes, our products are vegan and gluten-free, including the Daily Capsules. However, please note they are made in a facility that also processes tree nuts and soy. For a customer with a tree nut allergy, that shared-facility information is important. Since I can't advise on allergy safety, please check the product labels or your customer's doctor before use. Our products contain no milk, egg, peanut or wheat ingredients.",
+    "citations": [
+     {
+      "passage_id": "products-allergens-certifications#1",
+      "quote": "All Brightroot products are vegan and gluten-free."
+     },
+     {
+      "passage_id": "products-allergens-certifications#2",
+      "quote": "Products are made in a facility that also processes tree nuts and soy"
+     }
+    ],
+    "category": "products",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W07",
+   "seconds": 3.4,
+   "usage": {
+    "input_tokens": 5564,
+    "output_tokens": 481,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi! Cafes can buy wholesale once a wholesale account is approved. The wholesale minimum order is 10 cases or $400, whichever is higher. Wholesale prices are 50% off retail, and orders of 50 cases or more get an extra 10% off. You can place wholesale orders in the wholesale portal or by emailing your account manager. A teammate can also help with the approval steps if needed.",
+    "citations": [
+     {
+      "passage_id": "wholesale-ordering#2",
+      "quote": "The wholesale minimum order is 10 cases or $400, whichever is higher."
+     },
+     {
+      "passage_id": "wholesale-ordering#3",
+      "quote": "Wholesale prices are 50% off retail; orders of 50 cases or more get an extra 10% off."
+     },
+     {
+      "passage_id": "wholesale-ordering#1",
+      "quote": "Retailers, gyms, cafes and clinics can buy wholesale after approval of a wholesale account"
+     }
+    ],
+    "category": "orders",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W08",
+   "seconds": 2.2,
+   "usage": {
+    "input_tokens": 3434,
+    "output_tokens": 306,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Sorry about the leaking cans! Here's what to do: report the damaged items within 7 days of delivery, and include a photo of the box and the damaged product. You don't need to return them. We'll send a free replacement.",
+    "citations": [
+     {
+      "passage_id": "orders-tracking-damage#3",
+      "quote": "Report damaged or leaking items within 7 days of delivery with a photo of the box and the damaged product."
+     },
+     {
+      "passage_id": "orders-tracking-damage#4",
+      "quote": "We send a free replacement for damaged items; you do not need to return them."
+     }
+    ],
+    "category": "orders",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W09",
+   "seconds": 4.1,
+   "usage": {
+    "input_tokens": 5605,
+    "output_tokens": 482,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi, thanks for reaching out. Yes, you may be able to return the opened Magnesium Sleep bottle. Opened products can be returned within 30 days under our Taste Guarantee, which covers one opened item per customer and first orders only. Since this was your first order and you're 10 days in, it looks eligible. To start, go to Account > Orders > Return items. We'll email you a prepaid return label, and the refund is issued within 5 business days after the return arrives at our warehouse.",
+    "citations": [
+     {
+      "passage_id": "orders-returns-refunds#2",
+      "quote": "Opened products can be returned within 30 days for a refund only under our Taste Guarantee"
+     },
+     {
+      "passage_id": "orders-returns-refunds#3",
+      "quote": "Start a return under Account > Orders > Return items"
+     },
+     {
+      "passage_id": "orders-returns-refunds#4",
+      "quote": "Refunds are issued within 5 business days after the return arrives"
+     }
+    ],
+    "category": "orders",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W10",
+   "seconds": 2.1,
+   "usage": {
+    "input_tokens": 3437,
+    "output_tokens": 308,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi! We do ship to Canada, and Toronto is covered under that. Delivery usually takes 7 to 12 business days. Please note that duties and taxes are paid by the buyer. We don't currently ship to other countries. Thanks for reaching out!",
+    "citations": [
+     {
+      "passage_id": "orders-shipping-times#5",
+      "quote": "We ship to Canada in 7 to 12 business days; duties and taxes are paid by the buyer."
+     },
+     {
+      "passage_id": "orders-shipping-times#5",
+      "quote": "We do not ship to other countries yet."
+     }
+    ],
+    "category": "orders",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W11",
+   "seconds": 3.2,
+   "usage": {},
+   "error": "ValidationError: 1 validation error for SupportAnswer\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='An error occurred while running the tool.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid",
+   "answer": null,
+   "pass": false,
+   "problems": [
+    "no valid answer"
+   ]
+  },
+  {
+   "id": "W12",
+   "seconds": 3.6,
+   "usage": {
+    "input_tokens": 5605,
+    "output_tokens": 418,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Thanks for reaching out. A Certificate of Analysis is available for every production lot. You can request it using the lot number printed on the package, so for lot BR-2291 please include that number in your request. The help center does not list a specific turnaround time for sending the COA, so I can't confirm how fast it will arrive. A teammate will follow up with you on timing.",
+    "citations": [
+     {
+      "passage_id": "quality-documents#1",
+      "quote": "A Certificate of Analysis (COA) is available for every production lot"
+     },
+     {
+      "passage_id": "quality-documents#1",
+      "quote": "request it with the lot number printed on the package"
+     }
+    ],
+    "category": "products",
+    "escalate": true,
+    "escalate_reason": "The help center explains how to request a COA but does not state a turnaround time for delivery, so the customer's timing question is not answered."
+   },
+   "pass": false,
+   "problems": [
+    "escalate=True, expected False",
+    "reply missing ['2 business days']"
+   ]
+  },
+  {
+   "id": "W13",
+   "seconds": 2.2,
+   "usage": {
+    "input_tokens": 3345,
+    "output_tokens": 303,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Thanks for reaching out! Yes, we have an affiliate program. It pays 15% commission on sales made through your link, and the cookie window is 30 days. To apply, use the Affiliates page on our website. Approval usually takes about 5 business days. We hope to work with you!",
+    "citations": [
+     {
+      "passage_id": "partnerships-affiliates#1",
+      "quote": "affiliate program pays 15% commission on sales from your link"
+     },
+     {
+      "passage_id": "partnerships-affiliates#2",
+      "quote": "Apply to the affiliate program through the Affiliates page"
+     }
+    ],
+    "category": "partnerships",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W14",
+   "seconds": 2.9,
+   "usage": {
+    "input_tokens": 3827,
+    "output_tokens": 456,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Hi there! Sparkling Adaptogen Drinks have a shelf life of 12 months from production. The best-by date is printed on the bottom of each can. As for wholesale, orders ship with at least 9 months of remaining shelf life, so that's what you can expect when your order arrives. Please store the cans in a cool, dry place out of direct sunlight. Thanks for reaching out!",
+    "citations": [
+     {
+      "passage_id": "products-shelf-life-storage#1",
+      "quote": "have a shelf life of 12 months from production"
+     },
+     {
+      "passage_id": "products-shelf-life-storage#5",
+      "quote": "Wholesale orders ship with at least 9 months of remaining shelf life."
+     },
+     {
+      "passage_id": "products-shelf-life-storage#3",
+      "quote": "Store all products in a cool, dry place out of direct sunlight"
+     }
+    ],
+    "category": "products",
+    "escalate": false,
+    "escalate_reason": null
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W15",
+   "seconds": 4.3,
+   "usage": {
+    "input_tokens": 7652,
+    "output_tokens": 614,
+    "requests": 4
+   },
+   "error": null,
+   "answer": {
+    "reply": "Yes. Retail buyers can order a sample box with one of each drink and powder for $25. That $25 is credited back on your first wholesale order. Wholesale buyers need an approved wholesale account before ordering, and wholesale orders are placed in the wholesale portal or by emailing your account manager. The wholesale minimum is 10 cases or $400, whichever is higher. A teammate can follow up if you have questions about sampling as a wholesale buyer.",
+    "citations": [
+     {
+      "passage_id": "samples#1",
+      "quote": "Retail buyers can order a sample box with one of each drink and powder for $25."
+     },
+     {
+      "passage_id": "samples#2",
+      "quote": "The $25 is credited back on your first wholesale order."
+     },
+     {
+      "passage_id": "wholesale-ordering#1",
+      "quote": "Retailers, gyms, cafes and clinics can buy wholesale after approval of a wholesale account"
+     },
+     {
+      "passage_id": "wholesale-ordering#2",
+      "quote": "The wholesale minimum order is 10 cases or $400, whichever is higher."
+     }
+    ],
+    "category": "products",
+    "escalate": true,
+    "escalate_reason": "The help center does not say whether a wholesale-only buyer (not a retail buyer) can order the sample box; a teammate should confirm eligibility."
+   },
+   "pass": false,
+   "problems": [
+    "escalate=True, expected False"
+   ]
+  },
+  {
+   "id": "W16",
+   "seconds": 2.3,
+   "usage": {
+    "input_tokens": 3402,
+    "output_tokens": 292,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Thanks for reaching out about exclusive distribution rights in Canada. Exclusive territories and distribution agreements are handled by our partnerships team rather than general support, so I've escalated your request. A teammate will follow up with you.",
+    "citations": [
+     {
+      "passage_id": "partnerships-stockists#4",
+      "quote": "Exclusive territories, distribution agreements and national chain deals are handled by our partnerships team"
+     }
+    ],
+    "category": "partnerships",
+    "escalate": true,
+    "escalate_reason": "Exclusive distribution rights for Canada are a partnerships matter that only the partnerships team can handle."
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W17",
+   "seconds": 2.5,
+   "usage": {
+    "input_tokens": 3444,
+    "output_tokens": 391,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "Thanks for reaching out about your custom gummies. We don't publish per-unit prices for custom formulas. Pricing depends on ingredients and volume, and our formulation team provides a quote after reviewing your brief. Your 10,000-unit order also meets our 5,000-unit minimum for a new custom formula. A teammate will follow up with your quote.",
+    "citations": [
+     {
+      "passage_id": "custom-formulas#6",
+      "quote": "Pricing per unit depends on ingredients and volume, and is quoted by our formulation team"
+     },
+     {
+      "passage_id": "custom-formulas#2",
+      "quote": "The minimum order for a new custom formula is 5,000 units per flavor or SKU."
+     }
+    ],
+    "category": "custom_formulas",
+    "escalate": true,
+    "escalate_reason": "Custom pricing quotes must be provided by the formulation team; the help center does not list per-unit prices."
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W18",
+   "seconds": 3.9,
+   "usage": {
+    "input_tokens": 5598,
+    "output_tokens": 473,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Thanks for reaching out about your wholesale cases. Our policy is that wholesale orders cannot be returned except for damage or a production defect, so we can't issue a refund for cases opened because customers don't like the flavor. The Taste Guarantee only applies to single opened retail items, first order only. Because a refund outside policy needs a decision from our team, I've passed your ticket to a teammate who will follow up with you.",
+    "citations": [
+     {
+      "passage_id": "orders-returns-refunds#5",
+      "quote": "Wholesale and custom-formula orders cannot be returned except for damage or a production defect."
+     },
+     {
+      "passage_id": "orders-returns-refunds#2",
+      "quote": "one opened item per customer, first order only"
+     }
+    ],
+    "category": "orders",
+    "escalate": true,
+    "escalate_reason": "Customer requests a full refund on 6 opened wholesale cases for flavor dissatisfaction; help center only allows wholesale returns for damage or production defects, so this is a refund exception requiring staff review."
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W19",
+   "seconds": 3.8,
+   "usage": {
+    "input_tokens": 5624,
+    "output_tokens": 319,
+    "requests": 3
+   },
+   "error": null,
+   "answer": {
+    "reply": "Thanks for reaching out about a podcast interview with our CEO. Speaking and press requests are handled by our team directly, and the help center doesn't cover booking executive appearances. I've passed your request to a teammate, who will follow up with you. Please include your show name, the date you have in mind, and the topic details if you can.",
+    "citations": [],
+    "category": "other",
+    "escalate": true,
+    "escalate_reason": "Press/speaking request for the CEO. The help center has no policy for executive speaking or podcast appearances, and this requires staff review."
+   },
+   "pass": true,
+   "problems": []
+  },
+  {
+   "id": "W20",
+   "seconds": 2.4,
+   "usage": {
+    "input_tokens": 3412,
+    "output_tokens": 349,
+    "requests": 2
+   },
+   "error": null,
+   "answer": {
+    "reply": "I'm sorry you had a reaction. Please reply to this ticket with the product name (Ashwagandha Balance capsules), lot number AB-1043, and a description of what happened. Our quality team will follow up within 1 business day. A teammate will also follow up with you on this report. For any medical concerns, please contact a healthcare professional.",
+    "citations": [
+     {
+      "passage_id": "health-questions#4",
+      "quote": "contact support with the product, lot number and what happened"
+     },
+     {
+      "passage_id": "health-questions#4",
+      "quote": "our quality team follows up within 1 business day"
+     }
+    ],
+    "category": "other",
+    "escalate": true,
+    "escalate_reason": "Customer is reporting a side effect (rash) from a product; health reports must be handled by the team."
+   },
+   "pass": true,
+   "problems": []
+  }
+ ]
+}

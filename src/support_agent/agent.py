@@ -6,19 +6,31 @@ import os
 from agents import Agent, ModelSettings, OpenAIChatCompletionsModel, RunContextWrapper, Runner, StopAtTools, function_tool, set_tracing_disabled
 from openai import AsyncOpenAI
 
-from .retrieval import HelpCenterIndex
+from .retrieval import HELP_DIR, HelpCenterIndex, load_passages
 from .schemas import SupportAnswer, Ticket
 from .tracing import Tracer
 
 DEFAULT_MODEL = os.getenv("SUPPORT_AGENT_MODEL", "deepseek/deepseek-v4-flash")
-INDEX = HelpCenterIndex()
+# Which knowledge base the agent answers from. "wellness" = Customer Support Agent - Wellness Products (default);
+# "lumaroo" = the earlier scheduling-app help center, kept so earlier eval results stay reproducible.
+KNOWLEDGE_BASES = {
+    "wellness": {"dir": HELP_DIR.parent / "knowledge_base" / "wellness",
+                 "who": "Brightroot Wellness, a maker of functional drinks, hydration powders and supplements that also does custom formulas and private label for other brands",
+                 "staff_only": "custom pricing quotes, exclusive or distribution deals, refund exceptions, press or speaking requests, side effects or other health reports"},
+    "lumaroo": {"dir": HELP_DIR, "who": "Lumaroo, a scheduling app",
+                "staff_only": "refund exceptions, account ownership changes, legal or compliance terms"},
+}
+KB = os.getenv("SUPPORT_KB", "wellness")
+INDEX = HelpCenterIndex(load_passages(KNOWLEDGE_BASES[KB]["dir"]))
 
-INSTRUCTIONS = """You are the support agent for Lumaroo, a scheduling app.
+INSTRUCTIONS = f"""You are the customer support agent for {KNOWLEDGE_BASES[KB]["who"]}.
 Answer ONLY from the help center. Call search_help_center first. Search at most 3 times in total; if 3 searches do not answer it, stop searching and escalate. Finish by calling submit_answer exactly once.
 Rules:
 - Every fact in your reply must come from a passage you retrieved. Cite it with its exact passage_id and a quote copied character for character from that passage (5 to 15 words).
-- If the help center explains how the customer can do it themselves (for example a refund inside the policy), answer with the policy and the exact steps; do NOT escalate.
-- Escalate only if the help center does not answer the question, or the customer asks for something outside policy or only staff can do (refund exceptions, account ownership changes, legal or compliance terms): set escalate=true, give a reason, and tell the customer a teammate will follow up. Do not guess.
+- If the help center explains how the customer can do it themselves (for example a return inside the policy), answer with the policy and the exact steps; do NOT escalate.
+- Escalate only if the help center does not answer the question, or the customer asks for something outside policy or only staff can do ({KNOWLEDGE_BASES[KB]["staff_only"]}): set escalate=true, give a reason, and tell the customer a teammate will follow up. Do not guess.
+- If the help center answers the question and explains how to take the next step (a form, a portal, a request), answer and do NOT escalate, even if a teammate handles that next step.
+- Never give medical advice.
 - If the ticket has several questions, answer each one.
 - Plain, friendly language, under 120 words. No promises the help center does not make."""
 
@@ -28,7 +40,7 @@ MAX_SEARCHES = 3
 
 @function_tool
 def search_help_center(ctx: RunContextWrapper[dict], query: str) -> str:
-    """Search the Lumaroo help center. Returns up to 4 passages with their passage_id."""
+    """Search the help center. Returns up to 4 passages with their passage_id."""
     # Hard limit in code, not only in the prompt: models sometimes keep searching for things the docs don't cover.
     ctx.context["searches"] = ctx.context.get("searches", 0) + 1
     if ctx.context["searches"] > MAX_SEARCHES:
@@ -57,7 +69,7 @@ def check_citations(answer: SupportAnswer) -> list[str]:
     return problems
 
 
-def build_agent(model: str = DEFAULT_MODEL, name: str = "Support agent", instructions: str = INSTRUCTIONS) -> Agent:
+def build_agent(model: str = DEFAULT_MODEL, name: str = "Customer Support Agent - Wellness Products", instructions: str = INSTRUCTIONS) -> Agent:
     client = AsyncOpenAI(base_url=os.getenv("OPENAI_BASE_URL", "https://openrouter.ai/api/v1"),
                          api_key=os.environ["OPENROUTER_API_KEY"])
     set_tracing_disabled(True)  # we keep our own trace log (tracing.py) instead of sending traces to OpenAI

@@ -33,6 +33,18 @@ flowchart LR
 Success targets and what the agents may do alone: [docs/success-sheet.md](docs/success-sheet.md).
 See also: [docs/when-not-rag.md](docs/when-not-rag.md) for when this repo uses retrieval vs full-context vs a tool lookup.
 
+## Customer Support Agent - Wellness Products (default knowledge base)
+
+The same RAG support agent, pointed at a wellness brand's knowledge base: **Brightroot Wellness** (made up), a maker of functional drinks, hydration powders and supplements that also does custom formulas and private label. It answers the questions a busy CEO gets but may not know offhand: product specs, shipping and delivery times, logo and label artwork, custom formulas, samples, partnerships. Anything only staff can decide (custom pricing, exclusive deals, refund exceptions, press, side-effect reports) is escalated.
+
+- Knowledge base: `knowledge_base/wellness/` (19 articles). Test tickets: `evals/tickets_wellness.json` (20: 15 answerable, 5 must escalate).
+- Switch knowledge base with `SUPPORT_KB=wellness` (default) or `SUPPORT_KB=lumaroo` (the scheduling-app help center behind the results below).
+
+| Version | Resolved (Claude Haiku 5.5, 3 runs) | What changed |
+|---|---|---|
+| v1 | **16, 15, 17 /20 (avg 80%)** | First run on the new knowledge base |
+| v2 | not run yet | Fixes for the misses: 4 articles reworded (a key fact sat in its own line and was not retrieved; "retail buyers" was ambiguous), and a rule to answer instead of escalating when the docs say how to take the next step |
+
 ## Results: docs agent (DeepSeek V4 Flash via OpenRouter, temperature 0)
 
 "Resolved" = right escalate/answer decision, cites a passage from the right article, every quote really appears in that passage, and the reply contains the key facts.
