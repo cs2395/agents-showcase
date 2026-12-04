@@ -41,7 +41,10 @@ async def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--out", default=str(ROOT / "evals/results"))
     a = ap.parse_args()
-    tickets = json.loads((ROOT / "evals/tickets.json").read_text())
+    import os
+    kb = os.getenv("SUPPORT_KB", "wellness")  # same switch the agent reads
+    tickets_path = os.getenv("SUPPORT_TICKETS") or ROOT / ("evals/tickets_wellness.json" if kb == "wellness" else "evals/tickets.json")
+    tickets = json.loads(Path(tickets_path).read_text())
     if a.limit:
         tickets = tickets[: a.limit]
     agent = build_agent(model=a.model)
@@ -71,6 +74,7 @@ async def main():
                "output_tokens": sum(r["usage"].get("output_tokens", 0) for r in results)}
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     name = a.model.replace("/", "_")
+    name = f"{kb}-{name}" if kb != "lumaroo" else name
     (out / f"docs-eval-{name}.json").write_text(json.dumps({"summary": summary, "results": results}, indent=1))
     print(json.dumps(summary))
 

@@ -20,7 +20,7 @@ class Citation(BaseModel):
 class SupportAnswer(BaseModel):
     reply: str = Field(description="Reply to the customer, plain language, under 120 words")
     citations: list[Citation] = Field(default_factory=list)
-    category: Literal["billing", "account", "technical", "other"]
+    category: Literal["billing", "account", "technical", "orders", "products", "custom_formulas", "partnerships", "other"]
     escalate: bool = Field(description="True when the help center does not answer the question")
     escalate_reason: str | None = None
 
