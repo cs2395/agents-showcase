@@ -46,11 +46,16 @@ See also: [docs/when-not-rag.md](docs/when-not-rag.md) for when this repo uses r
 
 Remaining fails: T18 sometimes runs out of turns; T11 occasionally misquotes. The 2 steady "fails" (T06 lost 2FA as only admin, T09 reissue a past invoice) escalated to a human. The docs say support must act in both cases, so escalation is arguably right and the answer key may be too strict. Kept as fails until reviewed by hand.
 
-## Results: model comparison (same docs agent, 20 tickets, 3 runs each)
+## Results: which model runs the support agent best?
 
-Same code, prompt and answer key; only the model changes. Cost = OpenRouter list price x tokens used (estimate, 2026-12-03).
+**What this shows:** the same docs support agent answered the same 20 customer tickets, 3 runs per model. For each model:
+- **Resolve rate**: share of the 20 tickets answered correctly with a valid citation (3-run average, with the lowest and highest run).
+- **Estimated cost per 1,000 tickets**: OpenRouter list price x tokens actually used (estimate, 2026-12-03).
+- **Time**: average seconds to answer all 20 tickets.
 
-| Model | Resolved (3-run avg, range) | Cost per 1,000 tickets | Avg time for 20 tickets |
+Only the model changes; the code, prompt, help-center docs and answer key stay the same.
+
+| Model | Resolve rate (3-run avg, range) | Est. cost per 1,000 tickets | Avg time for 20 tickets |
 |---|---|---|---|
 | Claude Haiku 5.5 | **85%** (80 to 90%) | $0.65 | 13 s |
 | GPT-5.6 Luna | 80% (80 to 80%) | $0.69 | 22 s |
