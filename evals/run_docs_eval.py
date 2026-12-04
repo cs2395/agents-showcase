@@ -43,7 +43,8 @@ async def main():
     a = ap.parse_args()
     import os
     kb = os.getenv("SUPPORT_KB", "wellness")  # same switch the agent reads
-    tickets = json.loads((ROOT / ("evals/tickets_wellness.json" if kb == "wellness" else "evals/tickets.json")).read_text())
+    tickets_path = os.getenv("SUPPORT_TICKETS") or ROOT / ("evals/tickets_wellness.json" if kb == "wellness" else "evals/tickets.json")
+    tickets = json.loads(Path(tickets_path).read_text())
     if a.limit:
         tickets = tickets[: a.limit]
     agent = build_agent(model=a.model)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 from agents import Agent, ModelSettings, OpenAIChatCompletionsModel, RunContextWrapper, Runner, StopAtTools, function_tool, set_tracing_disabled
 from openai import AsyncOpenAI
@@ -21,6 +22,9 @@ KNOWLEDGE_BASES = {
                 "staff_only": "refund exceptions, account ownership changes, legal or compliance terms"},
 }
 KB = os.getenv("SUPPORT_KB", "wellness")
+if os.getenv("SUPPORT_KB_DIR"):  # any other knowledge base folder, e.g. a customer's private docs kept outside this repo
+    KNOWLEDGE_BASES[KB] = {**KNOWLEDGE_BASES.get(KB, KNOWLEDGE_BASES["wellness"]), "dir": Path(os.environ["SUPPORT_KB_DIR"]),
+                           "who": os.getenv("SUPPORT_KB_WHO", KNOWLEDGE_BASES["wellness"]["who"])}
 INDEX = HelpCenterIndex(load_passages(KNOWLEDGE_BASES[KB]["dir"]))
 
 INSTRUCTIONS = f"""You are the customer support agent for {KNOWLEDGE_BASES[KB]["who"]}.
