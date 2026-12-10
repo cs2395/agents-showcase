@@ -1,0 +1,10 @@
+.git
+__pycache__
+*.pyc
+traces
+evals
+docs
+tests
+.env*
+.env*
+env.yaml
