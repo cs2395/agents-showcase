@@ -41,12 +41,13 @@ def test_escalation_needs_reason():
     assert ok.escalate
 
 
-def test_citation_check():
-    from support_agent.agent import check_citations
+def test_citation_check(monkeypatch):
+    from support_agent import agent
     from support_agent.schemas import Citation
+    monkeypatch.setattr(agent, "INDEX", IDX)  # Lumaroo index, whichever knowledge base the agent defaults to
     good = SupportAnswer(reply="x", category="billing", escalate=False,
                          citations=[Citation(passage_id="billing-refunds#2", quote="refunded in full within 14 days")])
     bad = SupportAnswer(reply="x", category="billing", escalate=False,
                         citations=[Citation(passage_id="billing-refunds#2", quote="refunded within 60 days")])
-    assert check_citations(good) == []
-    assert check_citations(bad) == ["quote not found in billing-refunds#2"]
+    assert agent.check_citations(good) == []
+    assert agent.check_citations(bad) == ["quote not found in billing-refunds#2"]
