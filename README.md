@@ -1,4 +1,4 @@
-# Agents Showcase (made-up data)
+# Agents Showcase (synthetic data)
 
 Chief of Staff (CoS) and Exec Tools agents: RAG, parallel multi-agent orchestration, evals and MCP. **All data here is invented**: a fictional scheduling company "Lumaroo" (help docs = the customer's knowledge base) and a fictional CEO's WhatsApp group with a supplier. No client data, no keys.
 
